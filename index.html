@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайный Санта 2026</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#a3231f; --red-dark:#7d1814; --green:#1f5a34; --green-soft:#e7f0e6;
+    --cream:#f7f0e4; --paper:#fffaf2; --ink:#2b2118; --muted:#7a6b5d; --line:#e8dccb; --gold:#c9a34a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:3}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px 60px}
+
+  header.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;z-index:1}
+  .hero-in{max-width:760px;margin:0 auto;padding:56px 20px 92px;position:relative}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:600;color:#f3d7a1}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(44px,8vw,72px);line-height:1;margin:12px 0 14px}
+  h1 em{font-style:italic;font-weight:500;color:#f3d7a1}
+  .lead{font-size:18px;max-width:470px;margin:0;color:#fbe9e7}
+  .garland{position:absolute;left:0;right:0;bottom:0;height:40px;background:
+    radial-gradient(circle at 20px 0,var(--green) 13px,transparent 14px) 0 0/40px 40px repeat-x;}
+  .tree{position:absolute;right:28px;bottom:40px;width:150px;opacity:.95}
+  @media (max-width:620px){.tree{width:96px;right:10px;opacity:.35}}
+
+  .dates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-46px 0 28px;position:relative;z-index:2}
+  .date{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .date b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--red);line-height:1.1}
+  .date span{font-size:13px;color:var(--muted)}
+  @media (max-width:560px){.dates{grid-template-columns:1fr}}
+
+  .counter{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--green);margin:0 0 18px}
+  .counter .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px}
+  @media (max-width:560px){.card{padding:20px}}
+  h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:28px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+
+  label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+  .hint{font-weight:400;color:var(--muted)}
+  input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #dccfbd;border-radius:10px;padding:11px 13px;transition:border-color .15s,box-shadow .15s}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(31,90,52,.15)}
+  .field{margin:0 0 18px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+
+  button{font:inherit;font-weight:600;font-size:16px;color:#fff;background:var(--red);border:0;border-radius:999px;padding:14px 30px;cursor:pointer;transition:background .15s,transform .1s}
+  button:hover{background:var(--red-dark)}
+  button:active{transform:scale(.98)}
+  button[disabled]{opacity:.6;cursor:wait}
+  .err{color:var(--red);font-size:14px;margin:12px 0 0;min-height:1em}
+
+  .done{text-align:center;padding:14px 0 6px}
+  .done .big{font-size:52px;line-height:1}
+  .done h2{margin-top:12px}
+  .done p{color:var(--muted);max-width:440px;margin:8px auto 0}
+  .closed{background:var(--green-soft);border-color:#cfe0cd}
+
+  .how{margin:34px 0 0}
+  .how h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;margin:0 0 14px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;margin:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;font-size:14px;color:var(--muted)}
+  .steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:600;margin:0 0 8px}
+  .steps b{display:block;color:var(--ink);font-size:15px;margin:0 0 2px}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+  .budget{margin:18px 0 0;font-size:14px;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin:40px 0 0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Новый год в офисе</div>
+    <h1>Тайный <em>Санта</em></h1>
+    <p class="lead">Запишись, получи имя коллеги и порадуй его подарком под ёлкой. Кто дарит – секрет до самого конца.</p>
+    <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
+      <polygon points="60,6 64,16 75,16 66,22 70,33 60,26 50,33 54,22 45,16 56,16" fill="#f3d7a1"/>
+      <polygon points="60,28 92,70 76,70 102,108 82,108 110,140 10,140 38,108 18,108 44,70 28,70" fill="#1f5a34"/>
+      <circle cx="48" cy="64" r="4" fill="#f3d7a1"/><circle cx="72" cy="88" r="4" fill="#fff"/>
+      <circle cx="40" cy="104" r="4" fill="#fff"/><circle cx="82" cy="122" r="4" fill="#f3d7a1"/>
+      <circle cx="58" cy="124" r="4" fill="#e0574f"/><circle cx="64" cy="58" r="3" fill="#e0574f"/>
+      <rect x="52" y="140" width="16" height="10" fill="#6b3b1f"/>
+    </svg>
+  </div>
+  <div class="garland"></div>
+</header>
+
+<main class="wrap">
+  <section class="dates" aria-label="Ключевые даты">
+    <div class="date"><b id="d-reg">до 6 декабря</b><span>регистрация</span></div>
+    <div class="date"><b id="d-draw">7 декабря</b><span>жеребьёвка и письмо на почту</span></div>
+    <div class="date"><b>до 28 декабря</b><span>подарок под ёлку в офисе</span></div>
+  </section>
+
+  <p class="counter" id="counter" hidden><span class="dot"></span><span id="counter-text"></span></p>
+
+  <section class="card" id="form-card">
+    <h2>Записаться</h2>
+    <p class="sub">Займёт минуту. Если передумаешь с вишлистом – отправь форму ещё раз с той же почтой, мы обновим запись.</p>
+    <form id="form" novalidate>
+      <div class="row">
+        <div class="field"><label for="name">Имя и фамилия</label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
+        <div class="field"><label for="dept">Отдел <span class="hint">– чтобы не дарить соседу по столу</span></label><input id="dept" name="dept" placeholder="Маркетинг"></div>
+      </div>
+      <div class="field"><label for="email">Рабочая почта <span class="hint">– сюда придёт имя подопечного</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="m.ivanova@company.com" required></div>
+      <div class="field"><label for="wish">Вишлист</label><textarea id="wish" name="wish" placeholder="Люблю чай и настолки, собираю магниты из путешествий, всегда рада тёплым носкам" required></textarea></div>
+      <div class="field"><label for="nogo">Что точно не дарить <span class="hint">– по желанию</span></label><input id="nogo" name="nogo" placeholder="Сладкое, ароматические свечи"></div>
+      <div class="hp" aria-hidden="true"><label>Сайт<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" id="submit">Я в игре</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card done" id="done" hidden>
+    <div class="big">🎁</div>
+    <h2 id="done-title">Ты в списке!</h2>
+    <p id="done-text">7 декабря на почту придёт письмо с именем коллеги, которому ты даришь подарок. Проверь заодно папку «Спам».</p>
+  </section>
+
+  <section class="card done closed" id="closed" hidden>
+    <div class="big">❄️</div>
+    <h2>Регистрация закрыта</h2>
+    <p>Жеребьёвка уже прошла или вот-вот пройдёт. Если ты записался – жди письмо на почту. Не успел, но очень хочешь – напиши организатору.</p>
+  </section>
+
+  <section class="how">
+    <h3>Как это работает</h3>
+    <ol class="steps">
+      <li><b>Записываешься</b>Имя, почта и пара слов о том, что тебя порадует.</li>
+      <li><b>Получаешь письмо</b>После жеребьёвки придёт имя коллеги и его вишлист.</li>
+      <li><b>Даришь</b>Кладёшь подарок под ёлку, подписав имя и отдел получателя, но не своё.</li>
+    </ol>
+    <p class="budget" id="budget" hidden></p>
+  </section>
+
+  <footer>Тайный Санта 2026 · вопросы – организатору</footer>
+</main>
+
+<script>
+  // Адрес скрипта Google Таблицы (веб-приложение)
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx8Nt2TcU_p588bUOvxtq3S95Qd93enQIJpWUyCojPg8p4fJWPxDLvq7UZXVCnMWjfFeA/exec';
+
+  const $ = id => document.getElementById(id);
+  const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const fmt = iso => { const d = new Date(iso); return d.getDate() + ' ' + months[d.getMonth()]; };
+  const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c); };
+  let drawText = '7 декабря';
+
+  function showCount(n) {
+    if (!n) return;
+    $('counter-text').textContent = 'Уже ' + n + ' ' + plural(n, 'коллега записался', 'коллеги записались', 'коллег записались');
+    $('counter').hidden = false;
+  }
+
+  function showClosed() { $('form-card').hidden = true; $('done').hidden = true; $('closed').hidden = false; }
+
+  async function loadInfo() {
+    if (SCRIPT_URL.startsWith('PASTE')) return;
+    try {
+      const r = await fetch(SCRIPT_URL);
+      const d = await r.json();
+      if (d.deadline) $('d-reg').textContent = 'до ' + fmt(d.deadline);
+      if (d.drawDate) { drawText = fmt(d.drawDate); $('d-draw').textContent = drawText; }
+      if (d.budget) { $('budget').textContent = 'Бюджет подарка: ' + d.budget + '.'; $('budget').hidden = false; }
+      showCount(d.count);
+      if (d.open === false) showClosed();
+    } catch (e) { /* страница работает и без этих данных */ }
+  }
+
+  $('form').addEventListener('input', () => { $('err').textContent = ''; });
+
+  $('form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    const data = new URLSearchParams(new FormData(f));
+    const name = (data.get('name') || '').trim(), email = (data.get('email') || '').trim(), wish = (data.get('wish') || '').trim();
+    if (name.length < 2) { $('err').textContent = 'Укажи имя и фамилию.'; $('name').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('err').textContent = 'Проверь почту – похоже, в ней опечатка.'; $('email').focus(); return; }
+    if (wish.length < 3) { $('err').textContent = 'Напиши хотя бы пару слов в вишлист – Санте будет проще.'; $('wish').focus(); return; }
+
+    const btn = $('submit');
+    btn.disabled = true; btn.textContent = 'Отправляем…';
+    try {
+      let res;
+      try {
+        const r = await fetch(SCRIPT_URL, { method: 'POST', body: data });
+        res = await r.json();
+      } catch (e) {
+        await fetch(SCRIPT_URL, { method: 'POST', body: data, mode: 'no-cors' });
+        res = { ok: true };
+      }
+      if (res.closed) { showClosed(); return; }
+      if (!res.ok) { $('err').textContent = res.error || 'Что-то пошло не так. Попробуй ещё раз.'; return; }
+      $('done-title').textContent = res.updated ? 'Запись обновлена!' : 'Ты в списке!';
+      $('done-text').textContent = drawText + ' на почту придёт письмо с именем коллеги, которому ты даришь подарок. Проверь заодно папку «Спам».';
+      showCount(res.count);
+      $('form-card').hidden = true; $('done').hidden = false;
+      $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {
+      $('err').textContent = 'Не получилось отправить. Проверь интернет и попробуй ещё раз.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Я в игре';
+    }
+  });
+
+  loadInfo();
+
+  // Снег
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = $('snow'), ctx = c.getContext('2d');
+    let w, h, flakes;
+    const resize = () => {
+      w = c.width = innerWidth; h = c.height = innerHeight;
+      flakes = Array.from({ length: Math.min(90, Math.round(w / 14)) }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.6, s: .3 + Math.random() * .9, d: Math.random() * 6.28
+      }));
+    };
+    resize(); addEventListener('resize', resize);
+    (function tick() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.shadowColor = 'rgba(90,60,30,.25)'; ctx.shadowBlur = 3;
+      for (const f of flakes) {
+        f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .4;
+        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+</script>
+</body>
+</html>
