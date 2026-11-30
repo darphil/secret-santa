@@ -9,14 +9,14 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --wrap:#1d3a2e; --wrap-dot:#26493a;
     --kraft:#cfa877; --kraft-line:#8c6640; --hair:rgba(120,84,50,.32);
     --ink:#2a1d13; --ink-soft:#5b4330;
     --twine:#b3261e; --twine-dark:#7d1814; --paper-text:#efe3cc;
-    --hand:'Caveat','Segoe Print',cursive; --print:'Golos Text',system-ui,sans-serif;
+    --hand:'Caveat','Segoe Print',cursive; --print:'Lora',Georgia,serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -30,11 +30,13 @@
   @media (max-width:520px){.stage{--top:80px;--cham:48px;padding:var(--top) 12px 40px}}
 
   /* Бечёвка продета в дырочку двумя концами, бант завязан выше – как на настоящем подарке */
-  .string{position:absolute;left:0;top:0;width:100%;height:calc(var(--top) + 60px);overflow:visible;z-index:2;pointer-events:none}
+  .string{position:absolute;left:0;top:0;width:100%;height:calc(var(--top) + 60px);overflow:visible;pointer-events:none}
+  .string.back{z-index:0}
+  .string.front{z-index:2}
   .tag-bow{position:absolute;left:50%;top:calc(var(--top) * .42 - 32px);width:92px;height:77px;margin-left:-46px;z-index:3;color:var(--twine);pointer-events:none;filter:drop-shadow(0 2px 1.5px rgba(10,20,15,.45))}
 
   .tag{
-    position:relative;background-color:var(--kraft);
+    position:relative;z-index:1;background-color:var(--kraft);
     background-image:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
       linear-gradient(to right,rgba(110,72,36,.22),transparent 18px,transparent calc(100% - 18px),rgba(110,72,36,.22)),
@@ -102,8 +104,9 @@
   .pv-tag{overflow:visible}
   .pv-str{position:absolute;left:-17px;top:50%;width:38px;height:4px;margin-top:-2px;border-radius:2px;transform-origin:100% 50%;
     background:repeating-linear-gradient(-55deg,var(--twine) 0 3px,#f3ece0 3px 6px)}
-  .pv-str.a{transform:rotate(16deg)}
-  .pv-str.b{transform:rotate(-16deg)}
+  .pv-str.a{width:44px;transform-origin:38px 50%;transform:rotate(12deg);
+    background:linear-gradient(to right,transparent 31px,rgba(0,0,0,.5) 31px),repeating-linear-gradient(-55deg,var(--twine) 0 3px,#f3ece0 3px 6px)}
+  .pv-str.b{z-index:-1;transform:rotate(-14deg)}
   .pv-to{font-family:var(--hand);font-size:30px;line-height:1.05;margin:0;overflow-wrap:anywhere}
   .pv-dept{font-size:14px;color:var(--ink-soft);margin:2px 0 0}
   .pv-row{font-size:14px;line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}
@@ -175,9 +178,12 @@
 </svg>
 
 <main class="stage">
-  <svg class="string" id="string" aria-hidden="true">
+  <svg class="string back" id="string" aria-hidden="true">
     <defs><pattern id="twist" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="#f3ece0"/><rect width="3" height="6" fill="#b3261e"/></pattern></defs>
-    <g fill="none" stroke="url(#twist)" stroke-width="4.5" stroke-linecap="round"><path id="str-up"/><path id="str-l"/><path id="str-r"/></g>
+    <g fill="none" stroke="url(#twist)" stroke-width="4.5" stroke-linecap="round"><path id="str-up"/><path id="str-back"/></g>
+  </svg>
+  <svg class="string front" aria-hidden="true">
+    <g fill="none" stroke-width="4.5" stroke-linecap="round"><path id="str-front" stroke="url(#twist)"/><path id="str-shade" stroke="rgba(0,0,0,.5)" stroke-linecap="butt"/></g>
   </svg>
   <svg class="tag-bow" id="tag-bow" aria-hidden="true"><use href="#bow"/></svg>
 
@@ -202,7 +208,7 @@
       <form id="form" novalidate>
         <div class="two">
           <div class="f"><label for="name">Кому <small>это ты: твоё имя и фамилия</small></label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
-          <div class="f"><label for="dept">Отдел <small>чтобы не дарить соседу по столу</small></label><input id="dept" name="dept" list="depts" autocomplete="off" placeholder="Маркетинг"><datalist id="depts"></datalist></div>
+          <div class="f"><label for="dept">Отдел</label><input id="dept" name="dept" list="depts" autocomplete="off" placeholder="Маркетинг"><datalist id="depts"></datalist></div>
         </div>
         <div class="f"><label for="email">Почта <small>рабочая или личная, сюда придёт имя подопечного</small></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="maria.ivanova@gmail.com" required></div>
         <div class="f"><label for="wish">Что порадует</label><textarea id="wish" name="wish" rows="3" placeholder="Чай, настолки, магниты из поездок, тёплые носки" required></textarea>
@@ -290,14 +296,15 @@
   }
   new ResizeObserver(drawFrame).observe($('tag'));
 
-  // Два конца бечёвки идут от банта в дырочку, третий – вверх, к самому подарку
+  // Бечёвка продета в дырочку: передний конец уходит в дырочку, задний – за бирку, оба завязаны бантом выше
   function drawString() {
-    const st = $('string').getBoundingClientRect(), b = $('tag-bow').getBoundingClientRect(), h = document.querySelector('.hole').getBoundingClientRect();
+    const st = $('string').getBoundingClientRect(), b = $('tag-bow').getBoundingClientRect(), h = document.querySelector('.hole').getBoundingClientRect(), t = $('tag').getBoundingClientRect();
     const bx = b.left + b.width / 2 - st.left, by = b.top + b.height * 32 / 84 - st.top;
-    const hx = h.left + h.width / 2 - st.left, hy = h.top + h.height / 2 - st.top;
+    const hx = h.left + h.width / 2 - st.left, hy = h.top + h.height / 2 - st.top, r = h.width / 2, top = t.top - st.top;
     $('str-up').setAttribute('d', 'M' + bx + ' ' + by + ' L' + bx + ' -20');
-    $('str-l').setAttribute('d', 'M' + bx + ' ' + by + ' Q' + (bx - 16) + ' ' + ((by + hy) / 2) + ' ' + (hx - 5) + ' ' + hy);
-    $('str-r').setAttribute('d', 'M' + bx + ' ' + by + ' Q' + (bx + 16) + ' ' + ((by + hy) / 2) + ' ' + (hx + 5) + ' ' + hy);
+    $('str-back').setAttribute('d', 'M' + (bx + 2) + ' ' + by + ' Q' + (bx + 16) + ' ' + ((by + top) / 2) + ' ' + (hx + 9) + ' ' + (top + 10));
+    $('str-front').setAttribute('d', 'M' + (bx - 2) + ' ' + by + ' Q' + (bx - 14) + ' ' + ((by + hy) / 2) + ' ' + (hx - 2) + ' ' + (hy - r) + ' L' + hx + ' ' + (hy + r - 3));
+    $('str-shade').setAttribute('d', 'M' + (hx - 2) + ' ' + (hy - r + 2) + ' L' + hx + ' ' + (hy + r - 3));
   }
   const t0 = performance.now();
   (function follow() { drawString(); if (performance.now() - t0 < 2700) requestAnimationFrame(follow); })();
