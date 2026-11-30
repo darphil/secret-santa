@@ -27,7 +27,7 @@
     -webkit-font-smoothing:antialiased;overflow-x:hidden
   }
   .stage{max-width:600px;margin:0 auto;padding:110px 18px 56px;position:relative}
-  .twine{position:absolute;left:50%;top:0;width:12px;height:150px;transform:translateX(-50%);overflow:visible;z-index:2;pointer-events:none}
+  .twine{position:absolute;left:50%;top:0;width:12px;height:151px;transform:translateX(-50%);overflow:visible;z-index:2;pointer-events:none}
 
   .tag{
     position:relative;background:var(--kraft);
@@ -41,6 +41,7 @@
   .hole{position:absolute;left:50%;top:26px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--wrap);box-shadow:0 0 0 6px var(--brass),0 0 0 7px #7d6436}
   @media (max-width:520px){
     .stage{padding:80px 12px 40px}
+    .twine{height:121px}
     .lead{font-size:15px}
     .tag{padding:78px 22px 30px;clip-path:polygon(48px 0,calc(100% - 48px) 0,100% 48px,100% 100%,0 100%,0 48px)}
   }
@@ -117,9 +118,12 @@
   .tree-wrap{text-align:center;margin:40px auto 0;max-width:340px}
   .tree-wrap svg{width:100%;height:auto;display:block}
   .tree-cap{font-family:var(--hand);font-size:28px;color:var(--paper-text);margin:6px 0 0}
-  .gift.drop{animation:drop .8s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
-  @keyframes drop{0%{transform:translateY(-70px);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
-  @media (prefers-reduced-motion:reduce){.gift.drop{animation:none}}
+  .bow.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.bow.pop{animation:none}}
+  .tag-bow{position:absolute;left:50%;top:121px;width:96px;height:78px;margin-left:-48px;z-index:3;pointer-events:none}
+  .pv-bow{position:absolute;left:4px;top:50%;width:38px;height:31px;margin-top:-12px}
+  @media (max-width:520px){.tag-bow{top:91px}}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -129,6 +133,7 @@
     <line x1="6" y1="-400" x2="6" y2="150" stroke="#f3ece0" stroke-width="4"/>
     <line x1="6" y1="-400" x2="6" y2="150" stroke="#b3261e" stroke-width="4" stroke-dasharray="6 6"/>
   </svg>
+  <svg class="tag-bow" viewBox="-32 -20 64 52" aria-hidden="true"><path d="M0 0 L-14 30 L-6 28 Z M0 0 L14 30 L6 28 Z" fill="#7d1814"/><path d="M0 0 C-30 -22 -34 14 0 0 Z M0 0 C30 -22 34 14 0 0 Z" fill="#b3261e" stroke="#7d1814" stroke-width="1.5"/><circle r="6" fill="#7d1814"/></svg>
 
   <article class="tag" aria-labelledby="title">
     <div class="hole" aria-hidden="true"></div>
@@ -166,7 +171,7 @@
         <div class="preview">
           <p class="pv-cap">Так твою бирку увидит Санта:</p>
           <div class="pv-tag">
-            <span class="pv-hole" aria-hidden="true"></span>
+            <span class="pv-hole" aria-hidden="true"></span><svg class="pv-bow" viewBox="-32 -20 64 52" aria-hidden="true"><path d="M0 0 L-14 30 L-6 28 Z M0 0 L14 30 L6 28 Z" fill="#7d1814"/><path d="M0 0 C-30 -22 -34 14 0 0 Z M0 0 C30 -22 34 14 0 0 Z" fill="#b3261e" stroke="#7d1814" stroke-width="1.5"/><circle r="6" fill="#7d1814"/></svg>
             <p class="pv-to">Кому: <span id="pv-name" class="pv-empty">твоё имя</span></p>
             <p class="pv-dept" id="pv-dept" hidden></p>
             <p class="pv-row"><b>Порадует:</b> <span id="pv-wish" class="pv-empty">пока пусто</span></p>
@@ -198,15 +203,17 @@
   </article>
 
   <section class="tree-wrap" id="tree-wrap">
-    <svg id="tree" viewBox="0 0 360 400" role="img" aria-labelledby="tree-cap">
-      <ellipse cx="180" cy="350" rx="176" ry="32" fill="#163026"/>
-      <polygon points="180,26 296,306 64,306" fill="#3f7a59"/>
-      <polygon points="180,26 238,166 122,166" fill="#4a8865"/>
+    <svg id="tree" viewBox="0 0 360 340" role="img" aria-labelledby="tree-cap">
+      <ellipse cx="180" cy="324" rx="120" ry="12" fill="#163026"/>
+      <path d="M180 28 L230 112 Q220.0 123 210.0 112 Q200.0 123 190.0 112 Q180.0 123 170.0 112 Q160.0 123 150.0 112 Q140.0 123 130.0 112 Z" fill="#3d9a63"/><path d="M180 28 L230 112 Q220.0 123 210.0 112 Q200.0 123 190.0 112 Q185.0 123 180 118 Z" fill="#2a7d4c"/>
+      <path d="M180 72 L260 182 Q244.0 193 228.0 182 Q212.0 193 196.0 182 Q180.0 193 164.0 182 Q148.0 193 132.0 182 Q116.0 193 100.0 182 Z" fill="#3d9a63"/><path d="M180 72 L260 182 Q244.0 193 228.0 182 Q212.0 193 196.0 182 Q188.0 193 180 188 Z" fill="#2a7d4c"/>
+      <path d="M180 136 L284 250 Q263.2 261 242.4 250 Q221.6 261 200.8 250 Q180.0 261 159.2 250 Q138.4 261 117.6 250 Q96.8 261 76.0 250 Z" fill="#3d9a63"/><path d="M180 136 L284 250 Q263.2 261 242.4 250 Q221.6 261 200.8 250 Q190.4 261 180 256 Z" fill="#2a7d4c"/>
+      <path d="M180 198 L304 306 Q279.2 317 254.4 306 Q229.6 317 204.8 306 Q180.0 317 155.2 306 Q130.4 317 105.6 306 Q80.8 317 56.0 306 Z" fill="#3d9a63"/><path d="M180 198 L304 306 Q279.2 317 254.4 306 Q229.6 317 204.8 306 Q192.4 317 180 312 Z" fill="#2a7d4c"/>
       <rect x="168" y="306" width="24" height="18" fill="#6b4626"/>
       <polygon points="180,8 186,21 200,21 189,29 193,42 180,34 167,42 171,29 160,21 174,21" fill="#e3b55b"/>
-      <g id="gifts"></g>
+      <g id="bows"></g>
     </svg>
-    <p class="tree-cap" id="tree-cap">Здесь будут ваши подарки</p>
+    <p class="tree-cap" id="tree-cap">Здесь будут ваши бантики</p>
   </section>
 
   <section class="how" aria-labelledby="how-title">
@@ -228,58 +235,48 @@
   const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c); };
   let drawText = '7 декабря';
 
-  // Раскладка подарков под ёлкой. Для каждого числа участников она одна и та же,
-  // а размер коробок подбирается так, чтобы все поместились.
-  function genGifts(scale) {
+  // Бантики на ёлке: для каждого числа участников раскладка одна и та же,
+  // а размер бантиков подбирается так, чтобы все поместились.
+  function spots(n, size) {
     let seed = 2026;
     const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-    const out = [];
-    for (let row = 0; row < 8; row++) {
-      const base = 326 + row * 8, sc = scale * (0.85 + row * 0.04), halfW = 118 + row * 8;
-      let left = 180, right = 180, side = 0;
-      for (let k = 0; k < 60; k++) {
-        const w = (16 + rnd() * 12) * sc, h = (12 + rnd() * 12) * sc;
-        let x;
-        if (k === 0) { x = 180 - w / 2 + (row % 2 ? w / 3 : 0); left = x - 2; right = x + w + 2; }
-        else if (side++ % 2) { x = right; right += w + 2; } else { x = left - w; left -= w + 2; }
-        if (left < 180 - halfW && right > 180 + halfW) break;
-        if (x < 180 - halfW || x + w > 180 + halfW) continue;
-        out.push({ row, x, y: base - h, w, h, c: Math.floor(rnd() * 5), r: Math.floor(rnd() * 2) });
-      }
+    const pts = [], gap = size * 2.3;
+    for (let tries = 0; pts.length < n && tries < 6000; tries++) {
+      const y = 56 + rnd() * 236, half = (y - 26) / 280 * 116 - size * 1.3;
+      if (half <= 0) continue;
+      const x = 180 + (rnd() * 2 - 1) * half;
+      if (pts.every(p => (p.x - x) ** 2 + (p.y - y) ** 2 > gap * gap)) pts.push({ x, y, c: rnd(), t: (rnd() * 2 - 1) * 12 });
     }
-    return out;
+    return pts;
   }
   function layout(n) {
-    for (let sc = 1.7; sc > 0.4; sc *= 0.93) { const g = genGifts(sc); if (g.length >= n) return g.slice(0, n); }
-    return genGifts(0.4).slice(0, n);
+    for (let size = 18; size > 3; size *= 0.92) { const p = spots(n, size); if (p.length >= n) return { pts: p, size }; }
+    return { pts: spots(n, 3), size: 3 };
   }
-  const PAPER = ['#b3261e', '#cfa877', '#efe3cc', '#e3b55b', '#6fa57f'];
-  const RIBBON = ['#efe3cc', '#b3261e'];
-  function drawGifts(n, animateLast) {
-    const root = $('gifts'), NS = 'http://www.w3.org/2000/svg', f = v => v.toFixed(1);
+  function drawBows(n, animateLast) {
+    const root = $('bows'), NS = 'http://www.w3.org/2000/svg', f = v => v.toFixed(1);
     root.replaceChildren();
-    const gifts = layout(Math.min(n, 300));
-    const rows = [];
-    gifts.forEach((p, i) => {
-      const paper = PAPER[p.c], ribbon = paper === '#b3261e' ? RIBBON[0] : RIBBON[p.r], cx = p.x + p.w / 2, b = Math.max(2.5, p.w * .16);
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'gift' + (animateLast && i === gifts.length - 1 ? ' drop' : ''));
+    const { pts, size: s } = layout(Math.min(n, 300));
+    pts.forEach((p, i) => {
+      const col = p.c < .62 ? '#b3261e' : p.c < .85 ? '#e3b55b' : '#efe3cc';
+      const dark = col === '#b3261e' ? '#7d1814' : col === '#e3b55b' ? '#a9894f' : '#c9b99c';
+      const pos = document.createElementNS(NS, 'g'), g = document.createElementNS(NS, 'g');
+      pos.setAttribute('transform', 'translate(' + f(p.x) + ' ' + f(p.y) + ') rotate(' + f(p.t) + ')');
+      g.setAttribute('class', 'bow' + (animateLast && i === pts.length - 1 ? ' pop' : ''));
+      pos.appendChild(g);
       g.innerHTML =
-        '<rect x="' + f(p.x) + '" y="' + f(p.y) + '" width="' + f(p.w) + '" height="' + f(p.h) + '" rx="1" fill="' + paper + '" stroke="#1d3a2e" stroke-width=".8"/>' +
-        '<rect x="' + f(cx - b / 3) + '" y="' + f(p.y) + '" width="' + f(b * 2 / 3) + '" height="' + f(p.h) + '" fill="' + ribbon + '"/>' +
-        '<rect x="' + f(p.x) + '" y="' + f(p.y + p.h * .38) + '" width="' + f(p.w) + '" height="' + f(b * 2 / 3) + '" fill="' + ribbon + '"/>' +
-        '<path d="M' + f(cx) + ' ' + f(p.y) + ' l-' + f(b * 1.4) + ' -' + f(b) + ' v' + f(b * 1.3) + ' z M' + f(cx) + ' ' + f(p.y) + ' l' + f(b * 1.4) + ' -' + f(b) + ' v' + f(b * 1.3) + ' z" fill="' + ribbon + '"/>';
-      (rows[p.row] = rows[p.row] || []).push(g);
+        '<path d="M0 0 L' + f(-s * .5) + ' ' + f(s * 1.15) + ' L' + f(-s * .15) + ' ' + f(s * 1.05) + ' Z M0 0 L' + f(s * .5) + ' ' + f(s * 1.15) + ' L' + f(s * .15) + ' ' + f(s * 1.05) + ' Z" fill="' + dark + '"/>' +
+        '<path d="M0 0 C' + f(-s * 1.2) + ' ' + f(-s * .95) + ' ' + f(-s * 1.4) + ' ' + f(s * .55) + ' 0 0 Z M0 0 C' + f(s * 1.2) + ' ' + f(-s * .95) + ' ' + f(s * 1.4) + ' ' + f(s * .55) + ' 0 0 Z" fill="' + col + '" stroke="' + dark + '" stroke-width=".7"/>' +
+        '<circle r="' + f(s * .26) + '" fill="' + dark + '"/>';
+      root.appendChild(pos);
     });
-    rows.forEach(r => r && r.forEach(g => root.appendChild(g)));
   }
   function showCount(n, animate) {
-    if (!n) { $('tree-cap').textContent = 'Под ёлкой пока пусто – положи первый подарок'; return; }
-    const gifts = plural(n, 'подарок', 'подарка', 'подарков');
-    $('count').textContent = 'уже ' + n + ' ' + gifts + ' под ёлкой';
+    if (!n) { $('tree-cap').textContent = 'Ёлка ждёт первый бантик'; return; }
+    $('count').textContent = 'уже ' + n + ' ' + plural(n, 'человек', 'человека', 'человек') + ' в игре';
     $('count').hidden = false;
-    $('tree-cap').textContent = 'Под ёлкой уже ' + n + ' ' + gifts;
-    drawGifts(n, animate);
+    $('tree-cap').textContent = plural(n, 'Уже ' + n + ' бантик', 'Уже ' + n + ' бантика', 'Уже ' + n + ' бантиков') + ' – по одному на каждого';
+    drawBows(n, animate);
   }
 
   // Живая бирка
