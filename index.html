@@ -98,6 +98,28 @@
   .how ol{margin:0;padding-left:1.3em;line-height:1.6;font-size:15px}
   .how li{margin:0 0 6px}
   .how li::marker{font-family:var(--hand);font-size:20px;color:#e9b2a4}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .chip{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:transparent;border:1.5px dashed var(--kraft-line);border-radius:999px;padding:5px 12px}
+  .chip:hover{background:rgba(255,255,255,.18)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);border-style:solid;color:var(--kraft)}
+  .chip:focus-visible{outline:2px solid var(--twine);outline-offset:2px}
+
+  .preview{margin:4px 0 24px}
+  .pv-cap{font-size:13px;color:var(--ink-soft);margin:0 0 8px}
+  .pv-tag{position:relative;background:#ddbd8c;border:1.5px dashed var(--kraft-line);border-radius:6px;padding:14px 18px 14px 46px;transform:rotate(-1.2deg)}
+  .pv-hole{position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--wrap);box-shadow:0 0 0 3px var(--brass)}
+  .pv-to{font-family:var(--hand);font-size:28px;line-height:1.05;margin:0;overflow-wrap:anywhere}
+  .pv-dept{font-size:14px;color:var(--ink-soft);margin:2px 0 0}
+  .pv-row{font-size:14px;line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}
+  .pv-row b{font-weight:600}
+  .pv-empty{color:#8a6a4b}
+
+  .tree-wrap{text-align:center;margin:40px auto 0;max-width:340px}
+  .tree-wrap svg{width:100%;height:auto;display:block}
+  .tree-cap{font-family:var(--hand);font-size:28px;color:var(--paper-text);margin:6px 0 0}
+  .tree-tag.drop{animation:drop .9s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:50% 0}
+  @keyframes drop{0%{transform:translateY(-40px) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.tree-tag.drop{animation:none}}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -127,12 +149,30 @@
       <p class="intro">Это бирка для подарка тебе. Твой Санта увидит её в письме после жеребьёвки.</p>
       <form id="form" novalidate>
         <div class="two">
-          <div class="f"><label for="name">Кому <small>имя и фамилия</small></label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
+          <div class="f"><label for="name">Кому <small>это ты: твоё имя и фамилия</small></label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
           <div class="f"><label for="dept">Отдел <small>чтобы не дарить соседу по столу</small></label><input id="dept" name="dept" list="depts" autocomplete="off" placeholder="Маркетинг"><datalist id="depts"></datalist></div>
         </div>
         <div class="f"><label for="email">Почта <small>рабочая или личная, сюда придёт имя подопечного</small></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="maria.ivanova@gmail.com" required></div>
-        <div class="f"><label for="wish">Что порадует</label><textarea id="wish" name="wish" rows="3" placeholder="Чай, настолки, магниты из поездок, тёплые носки" required></textarea></div>
+        <div class="f"><label for="wish">Что порадует</label><textarea id="wish" name="wish" rows="3" placeholder="Чай, настолки, магниты из поездок, тёплые носки" required></textarea>
+          <div class="chips" role="group" aria-label="Быстро добавить в вишлист">
+            <button type="button" class="chip" aria-pressed="false">чай или кофе</button>
+            <button type="button" class="chip" aria-pressed="false">книги</button>
+            <button type="button" class="chip" aria-pressed="false">настолки</button>
+            <button type="button" class="chip" aria-pressed="false">уют для дома</button>
+            <button type="button" class="chip" aria-pressed="false">для рабочего стола</button>
+            <button type="button" class="chip" aria-pressed="false">вкусное</button>
+          </div></div>
         <div class="f"><label for="nogo">Только не <small>по желанию</small></label><input id="nogo" name="nogo" placeholder="Сладкое, ароматические свечи"></div>
+        <div class="preview">
+          <p class="pv-cap">Так твою бирку увидит Санта:</p>
+          <div class="pv-tag">
+            <span class="pv-hole" aria-hidden="true"></span>
+            <p class="pv-to">Кому: <span id="pv-name" class="pv-empty">твоё имя</span></p>
+            <p class="pv-dept" id="pv-dept" hidden></p>
+            <p class="pv-row"><b>Порадует:</b> <span id="pv-wish" class="pv-empty">пока пусто</span></p>
+            <p class="pv-row" id="pv-nogo-row" hidden><b>Только не:</b> <span id="pv-nogo"></span></p>
+          </div>
+        </div>
         <div class="hp" aria-hidden="true"><label>Сайт<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="actions">
           <button type="submit" class="primary" id="submit">Записаться</button>
@@ -157,12 +197,23 @@
     <p class="fine">Твою бирку увидит только твой Санта, весь список – только организатор.<br>Вопросы – <span id="contact">организатору</span>.</p>
   </article>
 
+  <section class="tree-wrap" id="tree-wrap" hidden>
+    <svg id="tree" viewBox="0 0 300 330" role="img" aria-labelledby="tree-cap">
+      <polygon points="150,22 262,300 38,300" fill="#3f7a59"/>
+      <polygon points="150,22 206,160 94,160" fill="#4a8865"/>
+      <rect x="138" y="300" width="24" height="24" fill="#6b4626"/>
+      <polygon points="150,4 156,17 170,17 159,25 163,38 150,30 137,38 141,25 130,17 144,17" fill="#e3b55b"/>
+      <g id="tree-tags"></g>
+    </svg>
+    <p class="tree-cap" id="tree-cap"></p>
+  </section>
+
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">Как это работает</h2>
     <ol>
       <li>Заполняешь бирку до <span class="when-reg">6 декабря</span>.</li>
       <li><span class="when-draw">7 декабря</span> получаешь письмо: имя коллеги и его бирка.</li>
-      <li>Покупаешь подарок, подписываешь на нём имя и отдел получателя (своё не пишешь) и кладёшь под ёлку до 28 декабря.</li>
+      <li>Покупаешь подарок, привязываешь к нему бирку с именем получателя (в письме будет готовая, чтобы распечатать – так тебя не выдаст почерк) и кладёшь под ёлку до 28 декабря.</li>
     </ol>
   </section>
 </main>
@@ -176,11 +227,64 @@
   const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c); };
   let drawText = '7 декабря';
 
-  function showCount(n) {
-    if (!n) return;
-    $('count').textContent = 'уже ' + n + ' ' + plural(n, 'бирка', 'бирки', 'бирок') + ' на ёлке';
-    $('count').hidden = false;
+  // Места для бирок на ёлке: всегда одни и те же, чтобы ёлка не «прыгала»
+  const SLOTS = (() => {
+    let seed = 2026;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    const pts = [];
+    for (let tries = 0; pts.length < 140 && tries < 20000; tries++) {
+      const y = 48 + rnd() * 240, half = (y - 22) / 278 * 112 - 12;
+      const x = 150 + (rnd() * 2 - 1) * half;
+      const minD = pts.length < 90 ? 21 : 15;
+      if (pts.every(p => (p.x - x) ** 2 + (p.y - y) ** 2 > minD * minD)) pts.push({ x, y, r: (rnd() * 2 - 1) * 14 });
+    }
+    return pts;
+  })();
+  let shown = 0;
+  function drawTags(n, animateLast) {
+    const g = $('tree-tags'), k = Math.min(n, SLOTS.length);
+    const NS = 'http://www.w3.org/2000/svg';
+    while (shown < k) {
+      const p = SLOTS[shown];
+      const t = document.createElementNS(NS, 'g');
+      t.setAttribute('class', 'tree-tag' + (animateLast && shown === k - 1 ? ' drop' : ''));
+      t.innerHTML = '<g transform="translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + p.r.toFixed(1) + ')">' +
+        '<line x1="0" y1="-7" x2="0" y2="0" stroke="#efe3cc" stroke-width="1"/>' +
+        '<path d="M-5 3 L-2 0 L2 0 L5 3 L5 15 L-5 15 Z" fill="#cfa877" stroke="#8c6640" stroke-width=".6"/>' +
+        '<circle cx="0" cy="3.4" r="1.1" fill="#3f7a59"/></g>';
+      g.appendChild(t); shown++;
+    }
   }
+  function showCount(n, animate) {
+    if (!n) return;
+    const words = plural(n, 'бирка', 'бирки', 'бирок') + ' на ёлке';
+    $('count').textContent = 'уже ' + n + ' ' + words;
+    $('count').hidden = false;
+    $('tree-cap').textContent = 'Уже ' + n + ' ' + words;
+    $('tree-wrap').hidden = false;
+    drawTags(n, animate);
+  }
+
+  // Живая бирка
+  function preview() {
+    const v = id => $(id).value.trim();
+    const set = (id, text, empty) => { $(id).textContent = text || empty; $(id).classList.toggle('pv-empty', !text); };
+    set('pv-name', v('name'), 'твоё имя');
+    set('pv-wish', v('wish'), 'пока пусто');
+    $('pv-dept').textContent = v('dept'); $('pv-dept').hidden = !v('dept');
+    $('pv-nogo').textContent = v('nogo'); $('pv-nogo-row').hidden = !v('nogo');
+    const items = v('wish').toLowerCase().split(',').map(x => x.trim());
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', items.includes(c.textContent) ? 'true' : 'false'));
+  }
+  $('form').addEventListener('input', preview);
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    const w = $('wish'), word = c.textContent;
+    let items = w.value.split(',').map(x => x.trim()).filter(Boolean);
+    const has = items.some(x => x.toLowerCase() === word);
+    items = has ? items.filter(x => x.toLowerCase() !== word) : items.concat(word);
+    w.value = items.join(', ');
+    preview();
+  }));
   function show(part) {
     $('form-part').hidden = part !== 'form';
     $('done').hidden = part !== 'done';
@@ -224,7 +328,7 @@
       $('done-stamp').textContent = res.updated ? 'Обновлено' : 'Записано';
       $('done-to').textContent = 'Кому: ' + name;
       $('done-text').textContent = drawText + ' на почту ' + email + ' придёт имя твоего подопечного и его бирка. Загляни заодно в «Спам».';
-      showCount(res.count);
+      showCount(res.count, !res.updated);
       show('done');
       $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (e) {
