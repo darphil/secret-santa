@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бирка для подарка – Тайный Санта</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--wrap:#1d3a2e;--kraft:#cfa877;--ink:#2a1d13;--ink-soft:#5b4330;--twine:#b3261e;--paper-text:#efe3cc;
+    --hand:'Caveat','Segoe Print',cursive;--print:'Golos Text',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--print);color:var(--paper-text);background:var(--wrap);min-height:100vh}
+  .bar{max-width:760px;margin:0 auto;padding:28px 20px 8px}
+  h1{font-family:var(--hand);font-weight:700;font-size:44px;margin:0;line-height:1}
+  .bar p{font-size:15px;line-height:1.5;margin:10px 0 0;max-width:36em}
+  .bar ol{font-size:15px;line-height:1.6;margin:10px 0 0;padding-left:1.3em}
+  button{font:inherit;font-weight:600;font-size:16px;color:#fff;background:var(--twine);border:0;border-radius:6px;padding:13px 26px;cursor:pointer;margin-top:16px}
+  button:hover{background:#951d16}
+  button:focus-visible{outline:3px solid var(--paper-text);outline-offset:3px}
+
+  .sheet{background:#fff;color:var(--ink);width:210mm;max-width:calc(100% - 24px);margin:20px auto 40px;padding:14mm 12mm;display:flex;flex-wrap:wrap;gap:10mm;justify-content:center}
+  .tag{position:relative;width:62mm;height:100mm;padding:26mm 6mm 8mm;text-align:center;display:flex;flex-direction:column}
+  .tag svg.cut{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .tag > *:not(svg){position:relative}
+  .kicker{font-size:10pt;color:var(--ink-soft);margin:0}
+  .name{font-family:var(--hand);font-weight:700;font-size:30pt;line-height:1;margin:2mm 0 0;overflow-wrap:anywhere}
+  .dept{font-size:11pt;color:var(--ink-soft);margin:2mm 0 0}
+  .foot{margin-top:auto;font-family:var(--hand);font-size:15pt;color:var(--twine)}
+  .hint{width:100%;text-align:center;font-size:9pt;color:#8a7a6a;margin:0}
+  .missing{max-width:760px;margin:40px auto;padding:0 20px;font-size:16px}
+  [hidden]{display:none!important}
+
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .bar{display:none}
+    .sheet{margin:0;max-width:none;width:auto;padding:14mm 12mm}
+  }
+</style>
+</head>
+<body>
+<section class="bar" id="bar">
+  <h1>Бирка для подарка</h1>
+  <p>Распечатай, вырежи по пунктиру, проделай дырочку в кружке и привяжи бирку к подарку. На листе две одинаковые – одна запасная. Своё имя не пиши, иначе какой же ты тайный Санта.</p>
+  <button type="button" id="print">Распечатать</button>
+</section>
+
+<section class="sheet" id="sheet" hidden></section>
+<p class="missing" id="missing" hidden>Ссылка неполная – в ней нет имени получателя. Открой бирку по кнопке из письма Тайного Санты.</p>
+
+<template id="tpl">
+  <div class="tag">
+    <svg class="cut" viewBox="0 0 62 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="14,0.4 48,0.4 61.6,14 61.6,99.6 0.4,99.6 0.4,14" fill="none" stroke="#8c6640" stroke-width=".4" stroke-dasharray="1.6 1.2" vector-effect="non-scaling-stroke"/>
+      <circle cx="31" cy="11" r="3.6" fill="none" stroke="#8c6640" stroke-width=".4" vector-effect="non-scaling-stroke"/>
+      <line x1="4" y1="20" x2="58" y2="20" stroke="#b3261e" stroke-width=".5" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <p class="kicker">Кому</p>
+    <p class="name"></p>
+    <p class="dept"></p>
+    <p class="foot">от Тайного Санты</p>
+  </div>
+</template>
+
+<script>
+  const q = new URLSearchParams(location.hash.slice(1));
+  const name = (q.get('n') || '').trim(), dept = (q.get('d') || '').trim();
+  if (!name) {
+    document.getElementById('missing').hidden = false;
+    document.getElementById('print').hidden = true;
+  } else {
+    document.title = 'Бирка: ' + name;
+    const sheet = document.getElementById('sheet'), tpl = document.getElementById('tpl');
+    for (let i = 0; i < 2; i++) {
+      const t = tpl.content.cloneNode(true);
+      t.querySelector('.name').textContent = name;
+      const d = t.querySelector('.dept');
+      if (dept) d.textContent = dept; else d.remove();
+      if (name.length > 22) t.querySelector('.name').style.fontSize = '22pt';
+      sheet.appendChild(t);
+    }
+    const hint = document.createElement('p');
+    hint.className = 'hint';
+    hint.textContent = 'Режь по пунктиру. Кружок – место для дырочки.';
+    sheet.appendChild(hint);
+    sheet.hidden = false;
+  }
+  document.getElementById('print').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
