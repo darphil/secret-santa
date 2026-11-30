@@ -104,8 +104,9 @@
   .pv-tag{overflow:visible}
   .pv-str{position:absolute;left:-17px;top:50%;width:38px;height:4px;margin-top:-2px;border-radius:2px;transform-origin:100% 50%;
     background:repeating-linear-gradient(-55deg,var(--twine) 0 3px,#f3ece0 3px 6px)}
-  .pv-str.a{width:44px;transform-origin:38px 50%;transform:rotate(12deg);
-    background:linear-gradient(to right,transparent 31px,rgba(0,0,0,.5) 31px),repeating-linear-gradient(-55deg,var(--twine) 0 3px,#f3ece0 3px 6px)}
+  .pv-str.a{width:35px;transform-origin:100% 50%;transform:rotate(10deg)}
+  .pv-hole::after{content:"";position:absolute;left:0;top:2px;width:11px;height:10px;box-sizing:border-box;
+    border:2.5px solid #8f2a22;border-left:0;border-radius:0 6px 6px 0}
   .pv-str.b{z-index:-1;transform:rotate(-14deg)}
   .pv-to{font-family:var(--hand);font-size:30px;line-height:1.05;margin:0;overflow-wrap:anywhere}
   .pv-dept{font-size:14px;color:var(--ink-soft);margin:2px 0 0}
@@ -183,7 +184,11 @@
     <g fill="none" stroke="url(#twist)" stroke-width="4.5" stroke-linecap="round"><path id="str-up"/><path id="str-back"/></g>
   </svg>
   <svg class="string front" aria-hidden="true">
-    <g fill="none" stroke-width="4.5" stroke-linecap="round"><path id="str-front" stroke="url(#twist)"/><path id="str-shade" stroke="rgba(0,0,0,.5)" stroke-linecap="butt"/></g>
+    <defs><clipPath id="hole-clip"><circle id="hole-circle" r="14"/></clipPath></defs>
+    <g fill="none" stroke-width="4.5" stroke-linecap="round">
+      <path id="str-front" stroke="url(#twist)"/>
+      <g clip-path="url(#hole-clip)"><path id="str-loop" stroke="url(#twist)"/><path id="str-loop-shade" stroke="rgba(0,0,0,.42)"/><path id="str-loop-back" stroke="rgba(0,0,0,.3)"/></g>
+    </g>
   </svg>
   <svg class="tag-bow" id="tag-bow" aria-hidden="true"><use href="#bow"/></svg>
 
@@ -303,8 +308,14 @@
     const hx = h.left + h.width / 2 - st.left, hy = h.top + h.height / 2 - st.top, r = h.width / 2, top = t.top - st.top;
     $('str-up').setAttribute('d', 'M' + bx + ' ' + by + ' L' + bx + ' -20');
     $('str-back').setAttribute('d', 'M' + (bx + 2) + ' ' + by + ' Q' + (bx + 16) + ' ' + ((by + top) / 2) + ' ' + (hx + 9) + ' ' + (top + 10));
-    $('str-front').setAttribute('d', 'M' + (bx - 2) + ' ' + by + ' Q' + (bx - 14) + ' ' + ((by + hy) / 2) + ' ' + (hx - 2) + ' ' + (hy - r) + ' L' + hx + ' ' + (hy + r - 3));
-    $('str-shade').setAttribute('d', 'M' + (hx - 2) + ' ' + (hy - r + 2) + ' L' + hx + ' ' + (hy + r - 3));
+    // передний конец спускается по бирке к дырочке
+    $('str-front').setAttribute('d', 'M' + (bx - 2) + ' ' + by + ' Q' + (bx - 12) + ' ' + ((by + hy) / 2) + ' ' + (hx - 5) + ' ' + (hy - r + 1));
+    // сквозь дырочку видна петля: бечёвка огибает нижний край и уходит за бирку
+    const c = $('hole-circle'); c.setAttribute('cx', hx); c.setAttribute('cy', hy); c.setAttribute('r', r - 0.5);
+    const loop = 'M' + (hx - 5) + ' ' + (hy - r - 2) + ' L' + (hx - 5) + ' ' + (hy + 1) + ' Q' + hx + ' ' + (hy + r + 2) + ' ' + (hx + 5) + ' ' + (hy + 1) + ' L' + (hx + 5) + ' ' + (hy - r - 2);
+    $('str-loop').setAttribute('d', loop);
+    $('str-loop-shade').setAttribute('d', loop);
+    $('str-loop-back').setAttribute('d', 'M' + (hx + 5) + ' ' + (hy + 3) + ' L' + (hx + 5) + ' ' + (hy - r - 2));
   }
   const t0 = performance.now();
   (function follow() { drawString(); if (performance.now() - t0 < 2700) requestAnimationFrame(follow); })();
