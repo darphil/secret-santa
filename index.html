@@ -251,7 +251,7 @@
     <ul class="sched" aria-label="Даты">
       <li><b>1–<span id="d-reg">9 декабря</span></b><span>регистрация</span></li>
       <li><b id="d-draw">10 декабря</b><span>жеребьёвка и письмо с именем подопечного</span></li>
-      <li><b>28 декабря</b><span>последний день, чтобы положить подарок под ёлку в офисе</span></li>
+      <li><b>29 декабря</b><span>последний день, чтобы положить подарок под ёлку в офисе</span></li>
       <li id="budget-row" hidden><b>Бюджет</b><span id="budget"></span></li>
     </ul>
     <p class="count" id="count" hidden></p>
@@ -264,7 +264,7 @@
         <div class="f"><label for="name">Кому <small>это ты: твоё имя и фамилия</small></label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
         <div class="two floor-row">
           <div class="f"><label for="dept">Отдел</label><input id="dept" name="dept" autocomplete="off" placeholder="Маркетинг"></div>
-          <div class="f"><label for="floor">Этаж</label><input id="floor" name="floor" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="3" required></div>
+          <div class="f"><label for="floor">Этаж</label><input id="floor" name="floor" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="9" required></div>
         </div>
         <div class="f"><label for="email">Почта <small>рабочая или личная, сюда придёт имя подопечного</small></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="maria.ivanova@gmail.com" required></div>
         <div class="f"><label for="wish">Что порадует</label><textarea id="wish" name="wish" rows="3" placeholder="Чай, настолки, магниты из поездок, тёплые носки" required></textarea>
@@ -346,7 +346,7 @@
     <ol>
       <li>Заполняешь бирку до <span class="when-reg">9 декабря</span>.</li>
       <li><span class="when-draw">10 декабря</span> получаешь письмо с именем коллеги.</li>
-      <li>Готовишь подарок, подписываешь, кому он, и кладёшь под ёлку до 28 декабря. В письме будет бирка для печати, чтобы тебя не выдал почерк, – но печатать необязательно: хватит и стикера с именем.</li>
+      <li>Готовишь подарок, подписываешь, кому он, и кладёшь под ёлку до 29 декабря. В письме будет бирка для печати, чтобы тебя не выдал почерк, – но печатать необязательно: хватит и стикера с именем.</li>
     </ol>
   </section>
 </main>
@@ -505,8 +505,9 @@
   $('car-prev').onclick = () => step(-1);
   $('car-next').onclick = () => step(1);
   $('box-list').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
-  $('box-list').addEventListener('mouseover', e => { const li = e.target.closest('.bx-wrap'); if (li) lightBow(li.dataset.i); });
-  $('box-list').addEventListener('mouseleave', () => { if (touched) lightBow(curIdx); else lightBow(null); });
+  // наведение мышкой (на телефоне касание при листании не должно перехватывать подсветку)
+  $('box-list').addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const li = e.target.closest('.bx-wrap'); if (li) lightBow(li.dataset.i); });
+  $('box-list').addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; if (touched) lightBow(curIdx); else lightBow(null); });
   $('box-list').addEventListener('click', e => { const li = e.target.closest('.bx-wrap'); if (li) { touched = true; li.scrollIntoView({ inline: 'center', block: 'nearest' }); lightBow(+li.dataset.i); } });
   addEventListener('resize', () => updateCar(false));
 
