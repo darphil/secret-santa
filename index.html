@@ -583,8 +583,9 @@
     btn.disabled = true; btn.textContent = 'Отправляем…';
     try {
       let res;
+      // Без «слепой» повторной отправки: если ответ не пришёл, честно говорим, что бирка не сохранилась
       try { res = await (await fetch(SCRIPT_URL, { method: 'POST', body: data })).json(); }
-      catch (e) { await fetch(SCRIPT_URL, { method: 'POST', body: data, mode: 'no-cors' }); res = { ok: true }; }
+      catch (e) { return fail('Не получилось записаться – бирка не сохранилась. Попробуй ещё раз через минуту.'); }
       if (res.closed) return show('closed');
       if (!res.ok) return fail(res.error || 'Не получилось записаться. Попробуй ещё раз.');
       $('done-stamp').textContent = res.pending ? 'На проверке' : 'Записано';
