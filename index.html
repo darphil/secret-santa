@@ -82,6 +82,8 @@
     background:repeating-linear-gradient(to bottom,transparent 0 27px,var(--kraft-line) 27px 28px) local}
   .f input::placeholder,.f textarea::placeholder{color:#76593c;opacity:1}
   .f input:focus{outline:none;border-bottom-color:var(--twine);box-shadow:0 1px 0 var(--twine)}
+  /* автозаполнение браузера: без голубой заливки, бумага остаётся бумагой */
+  .f input:-webkit-autofill,.f input:-webkit-autofill:hover,.f input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 100000s ease-in-out 0s}
   .f textarea:focus{outline:2px solid var(--twine);outline-offset:4px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:end}
   @media (max-width:520px){.two{grid-template-columns:1fr}}
