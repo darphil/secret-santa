@@ -85,6 +85,7 @@
   .f textarea:focus{outline:2px solid var(--twine);outline-offset:4px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:end}
   @media (max-width:520px){.two{grid-template-columns:1fr}}
+  .two.floor-row{grid-template-columns:1fr 6.5em}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
@@ -239,8 +240,8 @@
     <p class="lead">Новогодний обмен подарками в офисе. Заполни бирку для своего будущего подарка – а кто его подарит, останется секретом.</p>
 
     <ul class="sched" aria-label="Даты">
-      <li><b id="d-reg">6 декабря</b><span>последний день записи</span></li>
-      <li><b id="d-draw">7 декабря</b><span>жеребьёвка и письмо с именем подопечного</span></li>
+      <li><b>1–<span id="d-reg">9 декабря</span></b><span>запись участников</span></li>
+      <li><b id="d-draw">10 декабря</b><span>жеребьёвка и письмо с именем подопечного</span></li>
       <li><b>28 декабря</b><span>последний день, чтобы положить подарок под ёлку в офисе</span></li>
       <li id="budget-row" hidden><b>Бюджет</b><span id="budget"></span></li>
     </ul>
@@ -251,9 +252,10 @@
     <section id="form-part">
       <p class="intro">Это бирка для подарка тебе. Твой Санта увидит её в письме после жеребьёвки.</p>
       <form id="form" novalidate>
-        <div class="two">
-          <div class="f"><label for="name">Кому <small>это ты: твоё имя и фамилия</small></label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
-          <div class="f"><label for="dept">Отдел</label><input id="dept" name="dept" list="depts" autocomplete="off" placeholder="Маркетинг"><datalist id="depts"></datalist></div>
+        <div class="f"><label for="name">Кому <small>это ты: твоё имя и фамилия</small></label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
+        <div class="two floor-row">
+          <div class="f"><label for="dept">Отдел</label><input id="dept" name="dept" autocomplete="off" placeholder="Маркетинг"></div>
+          <div class="f"><label for="floor">Этаж</label><input id="floor" name="floor" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="3" required></div>
         </div>
         <div class="f"><label for="email">Почта <small>рабочая или личная, сюда придёт имя подопечного</small></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="maria.ivanova@gmail.com" required></div>
         <div class="f"><label for="wish">Что порадует</label><textarea id="wish" name="wish" rows="3" placeholder="Чай, настолки, магниты из поездок, тёплые носки" required></textarea>
@@ -300,7 +302,7 @@
     <section class="result" id="done" hidden aria-live="polite">
       <span class="stamp" id="done-stamp">Записано</span>
       <p class="to" id="done-to"></p>
-      <p id="done-text">7 декабря на почту придёт имя твоего подопечного и его бирка. Если письма не будет, загляни в «Спам».</p>
+      <p id="done-text">10 декабря на почту придёт имя твоего подопечного и его бирка. Если письма не будет, загляни в «Спам».</p>
       <button type="button" class="link" id="edit">Изменить бирку</button>
     </section>
 
@@ -330,8 +332,8 @@
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">Как это работает</h2>
     <ol>
-      <li>Заполняешь бирку до <span class="when-reg">6 декабря</span>.</li>
-      <li><span class="when-draw">7 декабря</span> получаешь письмо с именем коллеги.</li>
+      <li>Заполняешь бирку до <span class="when-reg">9 декабря</span>.</li>
+      <li><span class="when-draw">10 декабря</span> получаешь письмо с именем коллеги.</li>
       <li>Готовишь подарок, подписываешь, кому он, и кладёшь под ёлку до 28 декабря. В письме будет бирка для печати, чтобы тебя не выдал почерк, – но печатать необязательно: хватит и стикера с именем.</li>
     </ol>
   </section>
@@ -344,7 +346,7 @@
   const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const fmt = iso => { const d = new Date(iso); return d.getDate() + ' ' + months[d.getMonth()]; };
   const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c); };
-  let drawText = '7 декабря';
+  let drawText = '10 декабря';
 
   // Тёмный край и напечатанная рамка бирки повторяют её форму со срезанными углами
   function drawFrame() {
@@ -480,7 +482,8 @@
     const set = (id, text, empty) => { $(id).textContent = text || empty; $(id).classList.toggle('pv-empty', !text); };
     set('pv-name', v('name'), 'твоё имя');
     set('pv-wish', v('wish'), 'пока пусто');
-    $('pv-dept').textContent = v('dept'); $('pv-dept').hidden = !v('dept');
+    const where = [v('dept'), v('floor') ? v('floor') + ' этаж' : ''].filter(Boolean).join(', ');
+    $('pv-dept').textContent = where; $('pv-dept').hidden = !where;
     $('pv-nogo').textContent = v('nogo'); $('pv-nogo-row').hidden = !v('nogo');
     const items = v('wish').toLowerCase().split(',').map(x => x.trim());
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', items.includes(c.textContent) ? 'true' : 'false'));
@@ -508,9 +511,8 @@
       if (d.drawDate) { drawText = fmt(d.drawDate); $('d-draw').textContent = drawText; document.querySelectorAll('.when-draw').forEach(e => e.textContent = drawText); }
       if (d.budget) { $('budget').textContent = d.budget; $('budget-row').hidden = false; }
       if (d.contact) { $('contact').textContent = d.contact; document.querySelectorAll('.contact-inline').forEach(e => e.textContent = ' – ' + d.contact); }
-      if (Array.isArray(d.depts)) $('depts').replaceChildren(...d.depts.map(v => Object.assign(document.createElement('option'), { value: v })));
       showCount(d.count);
-      if (Array.isArray(d.people)) renderBox(d.people.map(p => ({ name: p.n, dept: p.d })), !!d.drawn);
+      if (Array.isArray(d.people)) renderBox(d.people.map(p => ({ name: p.n, dept: [p.d, p.f ? p.f + ' этаж' : ''].filter(Boolean).join(', ') })), !!d.drawn);
       if (d.open === false) show('closed');
     } catch (e) { /* страница работает и без этих данных */ }
   }
@@ -525,6 +527,7 @@
     const name = (data.get('name') || '').trim(), email = (data.get('email') || '').trim(), wish = (data.get('wish') || '').trim();
     if (name.length < 2) return fail('Напиши имя и фамилию – так Санта найдёт тебя в офисе.', 'name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Проверь почту – похоже, в ней опечатка.', 'email');
+    if (!(data.get('floor') || '').trim()) return fail('Укажи этаж – так Санта найдёт тебя в офисе.', 'floor');
     if (wish.length < 3) return fail('Напиши хотя бы пару слов о том, что тебя порадует.', 'wish');
 
     const btn = $('submit');
