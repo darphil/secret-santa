@@ -85,7 +85,14 @@
   .f textarea:focus{outline:2px solid var(--twine);outline-offset:4px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:end}
   @media (max-width:520px){.two{grid-template-columns:1fr}}
-  .two.floor-row{grid-template-columns:1fr 6.5em}
+  .two.floor-row{grid-template-columns:1fr auto}
+  .f-lbl{display:block;font-weight:600;font-size:15px}
+  .fl-pick{display:flex;gap:8px;margin-top:6px}
+  .fl-pick label{position:relative;display:grid;place-items:center;min-width:46px;height:40px;padding:0 10px;font-size:17px;font-weight:600;border:1px solid var(--kraft-line);border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .fl-pick label:hover{background:rgba(255,255,255,.28)}
+  .fl-pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+  .fl-pick label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--kraft)}
+  .fl-pick label:has(input:focus-visible){outline:2px solid var(--twine);outline-offset:2px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
@@ -263,8 +270,8 @@
       <form id="form" novalidate>
         <div class="f"><label for="name">Кому <small>это ты: твоё имя и фамилия</small></label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
         <div class="two floor-row">
-          <div class="f"><label for="dept">Отдел</label><input id="dept" name="dept" autocomplete="off" placeholder="Маркетинг"></div>
-          <div class="f"><label for="floor">Этаж</label><input id="floor" name="floor" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="9" required></div>
+          <div class="f"><label for="dept">Отдел <small>по желанию</small></label><input id="dept" name="dept" autocomplete="off" placeholder="Маркетинг"></div>
+          <div class="f"><span class="f-lbl" id="floor-lbl">Этаж</span><div class="fl-pick" role="radiogroup" aria-labelledby="floor-lbl"><label><input type="radio" id="floor" name="floor" value="2">2</label><label><input type="radio" name="floor" value="9">9</label><label><input type="radio" name="floor" value="10">10</label></div></div>
         </div>
         <div class="f"><label for="email">Почта <small>рабочая или личная, сюда придёт имя подопечного</small></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="maria.ivanova@gmail.com" required></div>
         <div class="f"><label for="wish">Что порадует</label><textarea id="wish" name="wish" rows="3" placeholder="Чай, настолки, магниты из поездок, тёплые носки" required></textarea>
@@ -521,7 +528,8 @@
     const set = (id, text, empty) => { $(id).textContent = text || empty; $(id).classList.toggle('pv-empty', !text); };
     set('pv-name', v('name'), 'твоё имя');
     set('pv-wish', v('wish'), 'пока пусто');
-    const where = [v('dept'), v('floor') ? v('floor') + ' этаж' : ''].filter(Boolean).join(', ');
+    const fl = (document.querySelector('input[name=floor]:checked') || {}).value || '';
+    const where = [v('dept'), fl ? fl + ' этаж' : ''].filter(Boolean).join(', ');
     $('pv-dept').textContent = where; $('pv-dept').hidden = !where;
     $('pv-nogo').textContent = v('nogo'); $('pv-nogo-row').hidden = !v('nogo');
     const items = v('wish').toLowerCase().split(',').map(x => x.trim());
@@ -566,7 +574,7 @@
     const name = (data.get('name') || '').trim(), email = (data.get('email') || '').trim(), wish = (data.get('wish') || '').trim();
     if (name.length < 2) return fail('Напиши имя и фамилию – так Санта найдёт тебя в офисе.', 'name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Проверь почту – похоже, в ней опечатка.', 'email');
-    if (!(data.get('floor') || '').trim()) return fail('Укажи этаж – так Санта найдёт тебя в офисе.', 'floor');
+    if (!(data.get('floor') || '').trim()) return fail('Выбери этаж – так Санта найдёт тебя в офисе.', 'floor');
     if (wish.length < 3) return fail('Напиши хотя бы пару слов о том, что тебя порадует.', 'wish');
 
     const btn = $('submit');
