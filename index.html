@@ -143,6 +143,48 @@
   .how ol{margin:0;padding-left:1.3em;line-height:1.6;font-size:15px}
   .how li{margin:0 0 6px}
   .how li::marker{font-weight:600;color:#e9b2a4}
+
+  /* Коробка: бирки всех, кто уже в игре */
+  .box{margin:40px auto 0;color:var(--paper-text)}
+  .box h2{font-weight:600;font-size:19px;margin:0 0 4px;text-align:center}
+  .box-sub{font-size:14px;text-align:center;margin:0 0 18px;opacity:.8}
+  .box-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px 12px}
+  .bx{position:relative;background:#dcbd8d;color:var(--ink);padding:9px 30px 10px 26px;min-height:74px;
+    clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 calc(100% - 13px),0 13px);
+    background-image:linear-gradient(to right,rgba(110,72,36,.2),transparent 10px);
+    transform:rotate(var(--tilt,0deg));transition:transform .2s;cursor:default}
+  .bx-wrap{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+  .bx-wrap:hover .bx,.bx-wrap:focus-within .bx{transform:rotate(0) translateY(-2px)}
+  .bx-hole{position:absolute;left:8px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--wrap);box-shadow:0 0 0 2px #b8975a}
+  .bx-name{display:block;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;overflow-wrap:anywhere}
+  .bx-dept{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.3}
+  .bx-st{display:block;font-size:11.5px;margin-top:5px;color:var(--ink-soft);font-style:italic}
+  .bx-st.ok{color:var(--twine);font-style:normal;font-weight:600}
+  .bx-bow{position:absolute;right:5px;top:6px;width:24px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+  .box-more{display:block;margin:18px auto 0;font:inherit;font-size:15px;color:var(--paper-text);background:none;border:1.5px solid rgba(239,227,204,.5);border-radius:5px;padding:9px 18px;cursor:pointer}
+  .box-more:hover{border-color:var(--paper-text)}
+  .box-more:focus-visible{outline:2px solid var(--paper-text);outline-offset:2px}
+  #bows .bow{transition:opacity .2s}
+  #bows.dim .bow:not(.hl){opacity:.3}
+  #bows .bow.hl{animation:hl .5s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 40%}
+  @keyframes hl{to{transform:scale(1.9)}}
+  @media (max-width:520px){.box-list{grid-template-columns:1fr 1fr;gap:12px 10px}.bx{padding:8px 26px 9px 24px}.bx-name{font-size:20px}}
+  @media (prefers-reduced-motion:reduce){#bows .bow.hl{animation:none}}
+  /* Зверята: сидят на краю бирки, появляются один раз и иногда подпрыгивают */
+  .box-list{row-gap:36px;padding-top:24px}
+  .bx{padding-top:22px;min-height:86px}
+  .bx-bow{display:none}
+  .bx-wrap{opacity:0}
+  .bx-wrap.in{animation:swing .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d,0s);transform-origin:0 50%}
+  .bx-av{position:absolute;right:4px;top:-30px;width:56px;height:56px;z-index:2;pointer-events:none;transform:scale(0);filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+  .bx-wrap.in .bx-av{animation:popin .55s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--d,0s) + .35s)}
+  .bx-av-i{position:absolute;inset:0;background:url(chars.webp?v=1) no-repeat;background-size:400% 600%;transform-origin:50% 100%;animation:idle 9s ease-in-out infinite;animation-delay:var(--idle,0s)}
+  .bx-wrap:hover .bx-av-i,.bx-wrap:focus-within .bx-av-i{animation:hop .6s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes swing{0%{opacity:0;transform:translateY(-14px) rotate(-12deg)}35%{opacity:1;transform:rotate(5deg)}65%{transform:rotate(-2deg)}100%{opacity:1;transform:none}}
+  @keyframes popin{0%{transform:scale(0) translateY(20px)}100%{transform:none}}
+  @keyframes idle{0%,86%,100%{transform:none}89%{transform:translateY(-7px) rotate(-6deg)}92%{transform:translateY(0) rotate(4deg)}95%{transform:rotate(-2deg)}}
+  @keyframes hop{0%{transform:none}35%{transform:translateY(-14px) rotate(-8deg) scale(1.08)}70%{transform:translateY(0) rotate(5deg)}100%{transform:none}}
+  @media (prefers-reduced-motion:reduce){.bx-wrap{opacity:1}.bx-wrap.in,.bx-wrap.in .bx-av,.bx-av-i,.bx-wrap:hover .bx-av-i{animation:none}.bx-av{transform:none}}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -278,6 +320,13 @@
     <p class="tree-cap" id="tree-cap">Здесь будут ваши бантики</p>
   </section>
 
+  <section class="box" id="box" aria-labelledby="box-title" hidden>
+    <h2 id="box-title">В коробке</h2>
+    <p class="box-sub" id="box-sub"></p>
+    <ul class="box-list" id="box-list"></ul>
+    <button type="button" class="box-more" id="box-more" hidden></button>
+  </section>
+
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">Как это работает</h2>
     <ol>
@@ -356,6 +405,7 @@
     for (let size = 17; size > 3; size *= 0.92) { const p = spots(n, size); if (p.length >= n) return { pts: p, size }; }
     return { pts: spots(n, 3), size: 3 };
   }
+  const bowColors = [];
   function drawBows(n, animateLast) {
     const root = $('bows'), NS = 'http://www.w3.org/2000/svg', f = v => v.toFixed(1);
     root.replaceChildren();
@@ -366,6 +416,7 @@
       const pos = document.createElementNS(NS, 'g'), g = document.createElementNS(NS, 'g');
       pos.setAttribute('transform', 'translate(' + f(p.x) + ' ' + f(p.y) + ') rotate(' + f(p.t) + ')');
       g.setAttribute('class', 'bow' + (animateLast && i === pts.length - 1 ? ' pop' : ''));
+      g.dataset.i = i; bowColors[i] = col;
       g.innerHTML = '<use href="#bow" x="' + f(-w / 2) + '" y="' + f(-h * 0.38) + '" width="' + f(w) + '" height="' + f(h) + '" color="' + col + '"/>';
       pos.appendChild(g); root.appendChild(pos);
     });
@@ -377,6 +428,55 @@
     $('tree-cap').textContent = n + ' ' + plural(n, 'бантик', 'бантика', 'бантиков') + ' на ёлке';
     drawBows(n, animate);
   }
+
+
+  // Коробка: бирки участников, у каждой – бантик того же цвета, что и её бантик на ёлке
+  const BOX_FIRST = 12;
+  function renderBox(people, drawn) {
+    if (!people || !people.length) { $('box').hidden = true; return; }
+    const n = people.length, list = $('box-list');
+    $('box-title').textContent = 'В коробке ' + n + ' ' + plural(n, 'бирка', 'бирки', 'бирок');
+    $('box-sub').textContent = (drawn ? 'Жеребьёвка прошла – все знают, кому дарить. ' : 'Наведи на бирку – на ёлке загорится её бантик. ') + 'Зверята раздаются случайно.';
+    list.replaceChildren(...people.map((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'bx-wrap'; li.dataset.i = i; li.tabIndex = 0;
+      if (i >= BOX_FIRST) li.hidden = true;
+      const tag = document.createElement('div');
+      tag.className = 'bx'; tag.style.setProperty('--tilt', (((i * 37) % 7) - 3) * 0.45 + 'deg');
+      const el = (cls, text) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+      tag.append(el('bx-hole', ''), el('bx-name', p.name));
+      if (p.dept) tag.append(el('bx-dept', p.dept));
+      tag.append(el('bx-st' + (drawn ? ' ok' : ''), drawn ? 'знает, кому дарить' : 'ждёт жеребьёвку'));
+      tag.insertAdjacentHTML('beforeend', '<svg class="bx-bow" viewBox="-50 -32 100 84" aria-hidden="true" style="color:' + (bowColors[i] || '#b3261e') + '"><use href="#bow" x="-50" y="-32" width="100" height="84"/></svg>');
+      const av = document.createElement('span'), inner = document.createElement('span');
+      av.className = 'bx-av'; inner.className = 'bx-av-i'; inner.style.backgroundPosition = charPos(i);
+      li.style.setProperty('--idle', (2 + ((i * 53) % 70) / 10) + 's');
+      av.append(inner); li.append(tag, av);
+      return li;
+    }));
+    const more = $('box-more');
+    more.hidden = n <= BOX_FIRST;
+    more.textContent = 'Показать все ' + n;
+    more.onclick = () => { list.querySelectorAll('li[hidden]').forEach(li => { li.hidden = false; reveal(li); }); more.hidden = true; };
+    $('box').hidden = false;
+    list.querySelectorAll('li:not([hidden])').forEach((li, k) => { li.style.setProperty('--d', (k % 12) * 0.06 + 's'); reveal(li); });
+  }
+  // 24 зверёнка в постоянном перемешанном порядке: у 24 бирок подряд звери разные
+  const CHARS = (() => { let seed = 11; const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    const p = [...Array(24).keys()]; for (let i = 23; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; })();
+  const charPos = i => { const k = CHARS[i % 24]; return (k % 4) * 100 / 3 + '% ' + Math.floor(k / 4) * 20 + '%'; };
+  const seen = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .15 }) : null;
+  const reveal = li => seen ? seen.observe(li) : li.classList.add('in');
+  function lightBow(i) {
+    const bows = $('bows');
+    bows.querySelectorAll('.bow.hl').forEach(b => b.classList.remove('hl'));
+    bows.classList.toggle('dim', i != null);
+    if (i != null) { const b = bows.querySelector('.bow[data-i="' + i + '"]'); if (b) b.classList.add('hl'); }
+  }
+  $('box-list').addEventListener('mouseover', e => { const li = e.target.closest('.bx-wrap'); if (li) lightBow(li.dataset.i); });
+  $('box-list').addEventListener('mouseleave', () => lightBow(null));
+  $('box-list').addEventListener('focusin', e => { const li = e.target.closest('.bx-wrap'); if (li) lightBow(li.dataset.i); });
+  $('box-list').addEventListener('focusout', () => lightBow(null));
 
   // Живая бирка
   function preview() {
@@ -414,6 +514,7 @@
       if (d.contact) { $('contact').textContent = d.contact; document.querySelectorAll('.contact-inline').forEach(e => e.textContent = ' – ' + d.contact); }
       if (Array.isArray(d.depts)) $('depts').replaceChildren(...d.depts.map(v => Object.assign(document.createElement('option'), { value: v })));
       showCount(d.count);
+      if (Array.isArray(d.people)) renderBox(d.people.map(p => ({ name: p.n, dept: p.d })), !!d.drawn);
       if (d.open === false) show('closed');
     } catch (e) { /* страница работает и без этих данных */ }
   }
@@ -444,6 +545,7 @@
         ? 'Эта почта уже записана, поэтому изменение сначала проверит организатор. Так никто не сможет переписать чужую бирку.'
         : drawText + ' на почту ' + email + ' придёт имя твоего подопечного и его бирка. Если письма не будет, загляни в «Спам».';
       showCount(res.count, !res.pending);
+      if (!res.pending) setTimeout(loadInfo, 1500); // обновить коробку с новой биркой
       show('done');
       $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (e) {
