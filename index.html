@@ -432,6 +432,8 @@
       pos.setAttribute('transform', 'translate(' + f(p.x) + ' ' + f(p.y) + ') rotate(' + f(p.t * 0.6) + ')');
       g.setAttribute('class', 'bow' + (animateLast && i === pts.length - 1 ? ' pop' : ''));
       g.dataset.i = i;
+      // подсветка растёт от ниточки: точка опоры задаётся в координатах ёлки, а не по размеру всей картинки-набора
+      g.style.transformBox = 'view-box'; g.style.transformOrigin = '0px ' + f(-w * 0.45) + 'px';
       g.innerHTML = '<line x1="0" y1="' + f(-w * 0.62) + '" x2="0" y2="' + f(-w * 0.42) + '" stroke="#e2c27a" stroke-width="' + f(Math.max(.6, w / 40)) + '"/><svg x="' + f(-w / 2) + '" y="' + f(-w / 2) + '" width="' + f(w) + '" height="' + f(w) + '" viewBox="' + cx + ' ' + cy + ' 112 112"><image href="orns.webp?v=1" width="448" height="672"/></svg>';
       pos.appendChild(g); root.appendChild(pos);
     });
