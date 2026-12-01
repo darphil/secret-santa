@@ -155,7 +155,7 @@
     padding:38px calc(50% - 86px) 16px;scrollbar-width:none;
     -webkit-mask:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
   .box-list::-webkit-scrollbar{display:none}
-  .box-list .bx-wrap{flex:0 0 172px;scroll-snap-align:center}
+  .box-list .bx-wrap{flex:0 0 172px;scroll-snap-align:center;scroll-snap-stop:always}
   .bx-wrap.cur .bx{transform:rotate(0) translateY(-3px) scale(1.04)}
   .car-btn{position:absolute;top:calc(50% + 10px);transform:translateY(-50%);z-index:4;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(239,227,204,.55);
     background:rgba(29,58,46,.9);color:var(--paper-text);font:600 22px/1 var(--print);cursor:pointer;display:grid;place-items:center}
@@ -499,7 +499,9 @@
   }
   $('box-list').addEventListener('scroll', () => { cancelAnimationFrame(carRaf); carRaf = requestAnimationFrame(() => updateCar(touched)); }, { passive: true });
   ['pointerdown', 'wheel', 'touchstart'].forEach(t => $('box-list').addEventListener(t, () => { touched = true; }, { passive: true }));
-  const step = dir => { touched = true; const li = $('box-list').children[0]; $('box-list').scrollBy({ left: dir * ((li ? li.offsetWidth : 172) + 14) * 2 }); };
+  // стрелка двигает ровно на одну бирку; быстрые нажатия подряд складываются
+  let navIdx = -1, navT = 0;
+  const step = dir => { touched = true; const items = $('box-list').children; if (!items.length) return; const base = Date.now() - navT < 700 && navIdx >= 0 ? navIdx : Math.max(curIdx, 0); navIdx = Math.max(0, Math.min(items.length - 1, base + dir)); navT = Date.now(); items[navIdx].scrollIntoView({ inline: 'center', block: 'nearest' }); };
   $('car-prev').onclick = () => step(-1);
   $('car-next').onclick = () => step(1);
   $('box-list').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
