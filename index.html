@@ -135,6 +135,13 @@
   .tree-art img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
   .tree-art svg{position:absolute;inset:0;width:100%;height:100%}
   .tree-cap{font-size:15px;color:var(--paper-text);margin:8px 0 0}
+  /* На широком экране ёлка стоит слева и не уезжает, бирки листаются справа */
+  @media (min-width:900px){
+    .gather{width:min(1000px,calc(100vw - 40px));margin:40px 0 0 calc(50% - min(500px,50vw - 20px));display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 44px;align-items:start}
+    .gather:has(.box[hidden]){display:block;width:auto;margin-left:0}
+    .gather .tree-wrap{position:sticky;top:24px;margin-top:0}
+    .gather .box{margin:0}
+  }
   .bow.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
   @keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
   @media (prefers-reduced-motion:reduce){.bow.pop{animation:none}}
@@ -314,12 +321,13 @@
     <p class="fine">Твою бирку увидит только твой Санта, весь список – только организатор.<br>Вопросы – <span id="contact">организатору</span>.</p>
   </article>
 
+  <div class="gather">
   <section class="tree-wrap" id="tree-wrap">
     <div class="tree-art">
       <img src="tree.webp?v=2" alt="" width="660" height="950" decoding="async">
       <svg id="tree" viewBox="0 0 400 576" role="img" aria-labelledby="tree-cap"><g id="bows"></g></svg>
     </div>
-    <p class="tree-cap" id="tree-cap">Здесь будут ваши бантики</p>
+    <p class="tree-cap" id="tree-cap">Здесь появятся ваши зверята</p>
   </section>
 
   <section class="box" id="box" aria-labelledby="box-title" hidden>
@@ -328,6 +336,7 @@
     <ul class="box-list" id="box-list"></ul>
     <button type="button" class="box-more" id="box-more" hidden></button>
   </section>
+  </div>
 
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">Как это работает</h2>
@@ -412,22 +421,23 @@
     const root = $('bows'), NS = 'http://www.w3.org/2000/svg', f = v => v.toFixed(1);
     root.replaceChildren();
     const { pts, size: s } = layout(Math.min(n, 300));
-    const w = s * 2.6, h = w * 0.84;
+    const w = s * 2.7;
+    // на ёлке висят те же зверята, что и на бирках: участник № i – зверёк № i
     pts.forEach((p, i) => {
-      const col = p.c < .62 ? '#b3261e' : p.c < .85 ? '#d9a944' : '#efe3cc';
+      const k = CHARS[i % 24], cx = (k % 4) * 112, cy = Math.floor(k / 4) * 112;
       const pos = document.createElementNS(NS, 'g'), g = document.createElementNS(NS, 'g');
-      pos.setAttribute('transform', 'translate(' + f(p.x) + ' ' + f(p.y) + ') rotate(' + f(p.t) + ')');
+      pos.setAttribute('transform', 'translate(' + f(p.x) + ' ' + f(p.y) + ') rotate(' + f(p.t * 0.6) + ')');
       g.setAttribute('class', 'bow' + (animateLast && i === pts.length - 1 ? ' pop' : ''));
-      g.dataset.i = i; bowColors[i] = col;
-      g.innerHTML = '<use href="#bow" x="' + f(-w / 2) + '" y="' + f(-h * 0.38) + '" width="' + f(w) + '" height="' + f(h) + '" color="' + col + '"/>';
+      g.dataset.i = i;
+      g.innerHTML = '<svg x="' + f(-w / 2) + '" y="' + f(-w / 2) + '" width="' + f(w) + '" height="' + f(w) + '" viewBox="' + cx + ' ' + cy + ' 112 112"><image href="chars.webp?v=2" width="448" height="672"/></svg>';
       pos.appendChild(g); root.appendChild(pos);
     });
   }
   function showCount(n, animate) {
-    if (!n) { $('tree-cap').textContent = 'Ёлка ждёт первый бантик'; return; }
+    if (!n) { $('tree-cap').textContent = 'Ёлка ждёт первого зверька'; return; }
     $('count').textContent = 'Уже ' + n + ' ' + plural(n, 'человек', 'человека', 'человек') + ' в игре';
     $('count').hidden = false;
-    $('tree-cap').textContent = n + ' ' + plural(n, 'бантик', 'бантика', 'бантиков') + ' на ёлке';
+    $('tree-cap').textContent = n + ' ' + plural(n, 'зверёк', 'зверька', 'зверят') + ' на ёлке';
     drawBows(n, animate);
   }
 
@@ -438,7 +448,8 @@
     if (!people || !people.length) { $('box').hidden = true; return; }
     const n = people.length, list = $('box-list');
     $('box-title').textContent = 'В коробке ' + n + ' ' + plural(n, 'бирка', 'бирки', 'бирок');
-    $('box-sub').textContent = (drawn ? 'Жеребьёвка прошла – все знают, кому дарить. ' : 'Все, кто уже записался. ') + 'Зверята раздаются случайно.';
+    $('box-sub').textContent = (drawn ? 'Жеребьёвка прошла – все знают, кому дарить. ' : 'Все, кто уже записался. ') + 'Зверята раздаются случайно' + (matchMedia('(hover: hover)').matches ? ' – наведи на бирку, и на ёлке покажется тот же зверёк.' : '.');
+    $('bows').querySelectorAll('.bow').forEach((g, i) => { if (people[i]) { const t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t.textContent = people[i].name; g.querySelector('title')?.remove(); g.prepend(t); } });
     list.replaceChildren(...people.map((p, i) => {
       const li = document.createElement('li');
       li.className = 'bx-wrap'; li.dataset.i = i; li.tabIndex = 0;
@@ -475,6 +486,10 @@
     bows.classList.toggle('dim', i != null);
     if (i != null) { const b = bows.querySelector('.bow[data-i="' + i + '"]'); if (b) b.classList.add('hl'); }
   }
+  $('box-list').addEventListener('mouseover', e => { const li = e.target.closest('.bx-wrap'); if (li) lightBow(li.dataset.i); });
+  $('box-list').addEventListener('mouseleave', () => lightBow(null));
+  $('box-list').addEventListener('focusin', e => { const li = e.target.closest('.bx-wrap'); if (li) lightBow(li.dataset.i); });
+  $('box-list').addEventListener('focusout', () => lightBow(null));
 
   // Живая бирка
   function preview() {
