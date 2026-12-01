@@ -177,8 +177,8 @@
   .bx-bow{position:absolute;right:5px;top:6px;width:24px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
   #bows .bow{transition:opacity .2s}
   #bows.dim .bow:not(.hl){opacity:.35}
-  #bows .bow.hl{animation:hl .5s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 40%}
-  @keyframes hl{to{transform:scale(1.9)}}
+  #bows .bow.hl{animation:hl .5s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 0}
+  @keyframes hl{to{transform:scale(1.55)}}
   @media (max-width:520px){.car{margin:0 -12px}.bx{padding:8px 26px 9px 24px}.bx-name{font-size:20px}}
   @media (prefers-reduced-motion:reduce){#bows .bow.hl{animation:none}}
   /* Зверята: сидят на краю бирки, появляются один раз и иногда подпрыгивают */
@@ -408,7 +408,7 @@
       const r = 10 + Math.floor(rnd() * 42), row = PROFILE[r];
       if (!row) continue;
       const y = (r + rnd()) / 60 * IH;
-      const l = row[0] * IW, w = (row[1] - row[0]) * IW, inner = w * 0.14 + size * 1.2;
+      const l = row[0] * IW, w = (row[1] - row[0]) * IW, inner = w * 0.22 + size * 1.6;
       if (w - 2 * inner <= 0) continue;
       const x = l + inner + rnd() * (w - 2 * inner);
       if (pts.every(p => (p.x - x) ** 2 + (p.y - y) ** 2 > gap * gap)) pts.push({ x, y, c: rnd(), t: (rnd() * 2 - 1) * 12 });
