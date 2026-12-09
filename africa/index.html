@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайный Санта 2026 – Африка</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3a2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wrap:#1d3a2e; --wrap-dot:#26493a;
+    --kraft:#cfa877; --kraft-line:#8c6640; --hair:rgba(120,84,50,.32);
+    --ink:#2a1d13; --ink-soft:#5b4330;
+    --twine:#b3261e; --twine-dark:#7d1814; --paper-text:#efe3cc;
+    --hand:'Caveat','Segoe Print',cursive; --print:'Lora',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--print);color:var(--ink);min-height:100vh;
+    background:radial-gradient(var(--wrap-dot) 1.6px,transparent 1.8px) 0 0/22px 22px,
+               radial-gradient(var(--wrap-dot) 1.6px,transparent 1.8px) 11px 11px/22px 22px,var(--wrap);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden
+  }
+  .stage{--top:110px;--cham:64px;max-width:600px;margin:0 auto;padding:var(--top) 18px 56px;position:relative}
+  @media (max-width:520px){.stage{--top:80px;--cham:48px;padding:var(--top) 12px 40px}}
+
+  /* Бечёвка продета в дырочку двумя концами, бант завязан выше – как на настоящем подарке */
+  .string{position:absolute;left:0;top:0;width:100%;height:calc(var(--top) + 60px);overflow:visible;pointer-events:none}
+  .string.back{z-index:0}
+  .string.front{z-index:2}
+  .tag-bow{position:absolute;left:50%;top:calc(var(--top) * .42 - 32px);width:92px;height:77px;margin-left:-46px;z-index:3;color:var(--twine);pointer-events:none;filter:drop-shadow(0 2px 1.5px rgba(10,20,15,.45))}
+
+  .tag{
+    position:relative;z-index:1;background-color:var(--kraft);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(to right,rgba(110,72,36,.22),transparent 18px,transparent calc(100% - 18px),rgba(110,72,36,.22)),
+      linear-gradient(to bottom,transparent calc(100% - 18px),rgba(110,72,36,.22));
+    clip-path:polygon(var(--cham) 0,calc(100% - var(--cham)) 0,100% var(--cham),100% 100%,0 100%,0 var(--cham));
+    padding:96px 44px 40px;transform-origin:50% 40px;
+    animation:sway 2.4s cubic-bezier(.3,.7,.3,1) both
+  }
+  @keyframes sway{0%{transform:rotate(-5deg)}35%{transform:rotate(2.5deg)}65%{transform:rotate(-1deg)}100%{transform:rotate(0)}}
+  @media (prefers-reduced-motion:reduce){.tag{animation:none}}
+  @media (max-width:520px){.tag{padding:86px 22px 30px}}
+  .tag-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .tag > *:not(.tag-frame):not(.hole){position:relative}
+
+  /* Люверс */
+  .hole{position:absolute;left:50%;top:26px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--wrap);box-shadow:inset 0 2px 3px rgba(0,0,0,.55)}
+  .hole::before{content:"";position:absolute;inset:-7px;border-radius:50%;
+    background:conic-gradient(from 210deg,#f1deaa,#b8975a 22%,#7a6034 48%,#a68650 70%,#f1deaa);
+    -webkit-mask:radial-gradient(circle,transparent 14.5px,#000 15px);mask:radial-gradient(circle,transparent 14.5px,#000 15px)}
+
+  h1{font-family:var(--hand);font-weight:700;font-size:clamp(58px,13vw,84px);line-height:.9;margin:0;letter-spacing:-.01em;text-align:center}
+  .lead{text-align:center;font-size:16px;line-height:1.5;color:var(--ink-soft);margin:12px auto 0;max-width:30em}
+  @media (max-width:520px){.lead{font-size:15px}}
+
+  .sched{list-style:none;padding:0;margin:26px 0 0;font-size:15px}
+  .sched li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--hair)}
+  .sched li:last-child{border-bottom:0}
+  .sched b{white-space:nowrap;font-weight:600;color:var(--twine);font-variant-numeric:tabular-nums}
+  .count{font-size:14px;text-align:center;margin:16px 0 0;color:var(--ink-soft)}
+  .perf{border:0;border-top:2px dashed var(--kraft-line);margin:26px -44px;opacity:.7}
+  @media (max-width:520px){.perf{margin:22px -22px}}
+
+  .intro{font-size:15px;line-height:1.5;margin:0 0 20px;color:var(--ink-soft)}
+  .f{margin:0 0 20px}
+  .f label{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-weight:600;font-size:15px}
+  .f label small{font-weight:400;font-size:13px;color:var(--ink-soft)}
+  .f input,.f textarea{
+    display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;color:var(--ink);
+    background:transparent;border:0;border-bottom:1px solid var(--kraft-line);border-radius:0;padding:6px 2px 7px;
+    transition:border-color .15s,box-shadow .15s
+  }
+  .f textarea{resize:none;height:85px;line-height:28px;padding:0 2px;border-bottom:0;overflow:auto;
+    background:repeating-linear-gradient(to bottom,transparent 0 27px,var(--kraft-line) 27px 28px) local}
+  .f input::placeholder,.f textarea::placeholder{color:#76593c;opacity:1}
+  .f input:focus{outline:none;border-bottom-color:var(--twine);box-shadow:0 1px 0 var(--twine)}
+  /* автозаполнение браузера: без голубой заливки, бумага остаётся бумагой */
+  .f input:-webkit-autofill,.f input:-webkit-autofill:hover,.f input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 100000s ease-in-out 0s}
+  .f textarea:focus{outline:2px solid var(--twine);outline-offset:4px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:end}
+  @media (max-width:520px){.two{grid-template-columns:1fr}}
+  .two.floor-row{grid-template-columns:1fr auto}
+  .f-lbl{display:block;font-weight:600;font-size:15px}
+  .fl-pick{display:flex;gap:8px;margin-top:6px}
+  .fl-pick label{position:relative;display:grid;place-items:center;min-width:46px;height:40px;padding:0 10px;font-size:17px;font-weight:600;border:1px solid var(--kraft-line);border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .fl-pick label:hover{background:rgba(255,255,255,.28)}
+  .fl-pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+  .fl-pick label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--kraft)}
+  .fl-pick label:has(input:focus-visible){outline:2px solid var(--twine);outline-offset:2px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .chip{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.12);border:1px solid var(--hair);border-radius:999px;padding:5px 12px;cursor:pointer}
+  .chip:hover{background:rgba(255,255,255,.28)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--kraft)}
+  .chip:focus-visible{outline:2px solid var(--twine);outline-offset:2px}
+
+  /* Предпросмотр – маленькая бирка той же формы */
+  .preview{margin:6px 0 26px}
+  .pv-cap{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+  .pv-wrap{position:relative;filter:drop-shadow(0 3px 4px rgba(40,22,10,.28));transform:rotate(-1.5deg);max-width:440px;margin-left:22px}
+  .pv-tag{position:relative;background:#dcbd8d;padding:14px 18px 14px 46px;
+    clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 calc(100% - 26px),0 26px);
+    background-image:linear-gradient(to right,rgba(110,72,36,.18),transparent 12px)}
+  .pv-hole{position:absolute;left:14px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--wrap);box-shadow:0 0 0 3px #b8975a}
+  .pv-tag{overflow:visible}
+  .pv-knot{position:absolute;left:-40px;top:50%;width:72px;height:30px;margin-top:-15px;overflow:visible;pointer-events:none}
+  .pv-to{font-family:var(--hand);font-size:30px;line-height:1.05;margin:0;overflow-wrap:anywhere}
+  .pv-dept{font-size:14px;color:var(--ink-soft);margin:2px 0 0}
+  .pv-row{font-size:14px;line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}
+  .pv-row b{font-weight:600}
+  .pv-empty{color:#7d6244}
+
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:4px}
+  button{font:inherit;cursor:pointer}
+  /* Кнопка в духе штампа: красная, с «вдавленной» внутренней рамкой */
+  .primary{font-weight:600;font-size:16px;letter-spacing:.01em;color:#fff;background:var(--twine);border:0;border-radius:5px;padding:14px 28px;
+    box-shadow:inset 0 0 0 3px var(--twine),inset 0 0 0 4.5px rgba(255,240,225,.55),0 2px 0 var(--twine-dark)}
+  .primary:hover{background:#9e2019;box-shadow:inset 0 0 0 3px #9e2019,inset 0 0 0 4.5px rgba(255,240,225,.55),0 2px 0 var(--twine-dark)}
+  .primary:active{transform:translateY(1px);box-shadow:inset 0 0 0 3px var(--twine),inset 0 0 0 4.5px rgba(255,240,225,.55)}
+  .primary:focus-visible,.link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .primary[disabled]{opacity:.65;cursor:wait}
+  .note{font-size:13px;color:var(--ink-soft);margin:0;flex:1 1 220px;line-height:1.45}
+  .err{color:#8f1a14;font-weight:600;font-size:14px;margin:12px 0 0;min-height:1.2em}
+
+  .stamp{display:inline-block;font-weight:600;font-size:22px;color:var(--twine);border:3px solid var(--twine);border-radius:6px;padding:4px 16px;transform:rotate(-6deg);opacity:.9;
+    box-shadow:inset 0 0 0 2px var(--kraft),inset 0 0 0 3.5px var(--twine)}
+  .result{text-align:center;padding:4px 0 6px}
+  .result .to{font-family:var(--hand);font-size:40px;line-height:1.1;margin:18px 0 6px;color:var(--ink)}
+  .result p{font-size:15px;line-height:1.5;color:var(--ink-soft);max-width:30em;margin:8px auto 0}
+  .link{background:none;border:0;padding:4px 2px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:500;font-size:15px;margin-top:14px}
+  .fine{font-size:13px;line-height:1.5;color:var(--ink-soft);margin:26px 0 0;text-align:center}
+
+  .tree-wrap{text-align:center;margin:40px auto 0;max-width:330px}
+  .tree-art{position:relative}
+  .tree-art img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+  .tree-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .tree-cap{font-size:15px;color:var(--paper-text);margin:8px 0 0}
+  .bow.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.bow.pop{animation:none}}
+
+  .how{color:var(--paper-text);max-width:30em;margin:36px auto 0;padding:0 6px}
+  .how h2{font-weight:600;font-size:19px;margin:0 0 10px}
+  .how ol{margin:0;padding-left:1.3em;line-height:1.6;font-size:15px}
+  .how li{margin:0 0 6px}
+  .how li::marker{font-weight:600;color:#e9b2a4}
+
+  /* Коробка: бирки всех, кто уже в игре */
+  .box{margin:40px auto 0;color:var(--paper-text)}
+  .box h2{font-weight:600;font-size:19px;margin:0 0 4px;text-align:center}
+  .box-sub{font-size:14px;text-align:center;margin:0 0 18px;opacity:.8}
+  /* Карусель бирок: листается пальцем или стрелками, бирка в центре подсвечивает свою игрушку на ёлке */
+  .car{position:relative;margin:0 -18px}
+  .box-list{list-style:none;margin:0;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    padding:38px calc(50% - 86px) 16px;scrollbar-width:none;
+    -webkit-mask:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+  .box-list::-webkit-scrollbar{display:none}
+  .box-list .bx-wrap{flex:0 0 172px;scroll-snap-align:center;scroll-snap-stop:always}
+  .bx-wrap.cur .bx{transform:rotate(0) translateY(-3px) scale(1.04)}
+  .car-btn{position:absolute;top:calc(50% + 10px);transform:translateY(-50%);z-index:4;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(239,227,204,.55);
+    background:rgba(29,58,46,.9);color:var(--paper-text);font:600 22px/1 var(--print);cursor:pointer;display:grid;place-items:center}
+  .car-btn:hover{border-color:var(--paper-text)}
+  .car-btn:focus-visible{outline:2px solid var(--paper-text);outline-offset:2px}
+  .car-btn.prev{left:2px}.car-btn.next{right:2px}
+  .car-btn[disabled]{opacity:.3;cursor:default}
+  .bx{position:relative;background:#dcbd8d;color:var(--ink);padding:9px 30px 10px 26px;min-height:74px;
+    clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 calc(100% - 13px),0 13px);
+    background-image:linear-gradient(to right,rgba(110,72,36,.2),transparent 10px);
+    transform:rotate(var(--tilt,0deg));transition:transform .2s;cursor:default}
+  .bx-wrap{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+  .bx-wrap:hover .bx,.bx-wrap:focus-within .bx{transform:rotate(0) translateY(-2px)}
+  .bx-hole{position:absolute;left:8px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--wrap);box-shadow:0 0 0 2px #b8975a}
+  .bx-name{display:block;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;overflow-wrap:anywhere}
+  .bx-dept{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.3}
+  .bx-st{display:block;font-size:11.5px;margin-top:5px;color:var(--ink-soft);font-style:italic}
+  .bx-st.ok{color:var(--twine);font-style:normal;font-weight:600}
+  .bx-bow{position:absolute;right:5px;top:6px;width:24px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+  #bows .bow{transition:opacity .2s}
+  #bows.dim .bow:not(.hl){opacity:.35}
+  #bows .bow.hl{filter:drop-shadow(0 0 3px rgba(255,232,160,.85));animation:hl .5s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 0}
+  @keyframes hl{to{transform:scale(var(--hl,1.55))}}
+  @media (max-width:520px){.car{margin:0 -12px}.bx{padding:8px 26px 9px 24px}.bx-name{font-size:20px}}
+  @media (prefers-reduced-motion:reduce){#bows .bow.hl{animation:none;transform:scale(var(--hl,1.55))}}
+  /* Зверята: сидят на краю бирки, появляются один раз и иногда подпрыгивают */
+  .bx{padding-top:22px;min-height:86px}
+  .bx-bow{display:none}
+  .bx-wrap{opacity:0}
+  .bx-wrap.in{animation:swing .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d,0s);transform-origin:0 50%}
+  .bx-av{position:absolute;right:8px;top:-34px;width:52px;height:52px;z-index:2;pointer-events:none;transform:scale(0);transform-origin:50% 0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+  .bx-wrap.in .bx-av{animation:popin .55s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--d,0s) + .35s)}
+  .bx-av-i{position:absolute;inset:0;background:url(../orns.webp?v=1) no-repeat;background-size:400% 600%;transform-origin:50% 0;animation:idle 5s ease-in-out infinite;animation-delay:calc(var(--idle,0s) * -1)}
+  .bx-wrap:hover .bx-av-i,.bx-wrap:focus-within .bx-av-i,.bx-wrap.cur .bx-av-i{animation:hop 1.2s ease-in-out}
+  @keyframes swing{0%{opacity:0;transform:translateY(-14px) rotate(-12deg)}35%{opacity:1;transform:rotate(5deg)}65%{transform:rotate(-2deg)}100%{opacity:1;transform:none}}
+  @keyframes popin{0%{transform:scale(0) translateY(20px)}100%{transform:none}}
+  @keyframes idle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  @keyframes hop{0%{transform:none}25%{transform:rotate(14deg) scale(1.08)}55%{transform:rotate(-9deg) scale(1.08)}80%{transform:rotate(4deg)}100%{transform:none}}
+  @media (prefers-reduced-motion:reduce){.box-list{scroll-behavior:auto}.bx-wrap{opacity:1}.bx-wrap.in,.bx-wrap.in .bx-av,.bx-av-i,.bx-wrap:hover .bx-av-i{animation:none}.bx-av{transform:none}}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bow" viewBox="-50 -32 100 84">
+      <path d="M-3 4 C-9 18 -17 32 -27 47 L-20 43 L-15 51 C-7 36 -1 20 4 6 Z" fill="currentColor"/>
+      <path d="M3 4 C9 18 17 32 27 47 L20 43 L15 51 C7 36 1 20 -4 6 Z" fill="currentColor"/>
+      <path d="M-3 4 C-9 18 -17 32 -27 47 L-20 43 C-12 30 -6 18 -1 6 Z" fill="#000" opacity=".22"/>
+      <path d="M3 4 C9 18 17 32 27 47 L20 43 C12 30 6 18 1 6 Z" fill="#000" opacity=".12"/>
+      <path d="M-6 -3 C-16 -22 -40 -30 -46 -14 C-50 -2 -40 10 -24 8 C-16 7 -10 4 -6 3 Z" fill="currentColor"/>
+      <path d="M6 -3 C16 -22 40 -30 46 -14 C50 -2 40 10 24 8 C16 7 10 4 6 3 Z" fill="currentColor"/>
+      <path d="M-7 0 C-15 -10 -30 -14 -34 -7 C-37 -1 -30 4 -21 3 C-15 2 -10 1 -7 1 Z" fill="#000" opacity=".28"/>
+      <path d="M7 0 C15 -10 30 -14 34 -7 C37 -1 30 4 21 3 C15 2 10 1 7 1 Z" fill="#000" opacity=".28"/>
+      <path d="M-10 -10 C-20 -22 -36 -25 -42 -16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+      <path d="M10 -10 C20 -22 36 -25 42 -16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".18"/>
+      <rect x="-8" y="-9" width="16" height="17" rx="5" fill="currentColor"/>
+      <rect x="-8" y="-9" width="16" height="17" rx="5" fill="#000" opacity=".18"/>
+      <path d="M-4 -7 C-2 -2 -2 3 -4 7 M3 -7 C4 -2 4 3 3 7" fill="none" stroke="#000" stroke-width="1.2" opacity=".25"/>
+    </symbol>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 .05  0 0 0 0 0  0 0 0 .22 0" result="d"/>
+      <feComposite in="d" in2="SourceGraphic" operator="in" result="g"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<main class="stage">
+  <svg class="string back" id="string" aria-hidden="true">
+    <defs><pattern id="twist" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="#f3ece0"/><rect width="3" height="6" fill="#b3261e"/></pattern></defs>
+    <g fill="none" stroke="url(#twist)" stroke-width="4.5" stroke-linecap="round"><path id="str-up"/><path id="str-l"/><path id="str-r"/></g>
+  </svg>
+  <svg class="string front" aria-hidden="true">
+    <defs><clipPath id="hole-clip"><circle id="hole-circle" r="14"/></clipPath>
+      <linearGradient id="bend" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient></defs>
+    <g fill="none" stroke-width="4.5" stroke-linecap="round" style="filter:drop-shadow(0 1.5px 1px rgba(60,35,15,.45))">
+      <path id="str-legs" stroke="url(#twist)"/>
+      <g clip-path="url(#hole-clip)"><path id="str-in" stroke="url(#twist)"/><path id="str-in-shade" stroke="url(#bend)"/></g>
+      <path id="str-knot" stroke="url(#twist)" stroke-width="6.5"/>
+      <path id="str-knot-line" stroke="rgba(90,20,15,.45)" stroke-width="1" stroke-linecap="butt"/>
+    </g>
+  </svg>
+  <svg class="tag-bow" id="tag-bow" aria-hidden="true"><use href="#bow"/></svg>
+
+  <article class="tag" id="tag" aria-labelledby="title">
+    <svg class="tag-frame" id="tag-frame" aria-hidden="true"><path id="tf-edge" fill="none" stroke="rgba(110,72,36,.35)" stroke-width="6"/><path id="tf-line" fill="none" stroke="rgba(120,84,50,.55)" stroke-width="1"/></svg>
+    <div class="hole" aria-hidden="true"></div>
+    <h1 id="title">Тайный Санта</h1>
+    <p class="lead">Новогодний обмен подарками в офисе «Африка». Заполни бирку для своего будущего подарка – а кто его подарит, останется секретом.</p>
+
+    <ul class="sched" aria-label="Даты">
+      <li><b>9–<span id="d-reg">16 декабря</span></b><span>регистрация</span></li>
+      <li><b id="d-draw">17 декабря</b><span>жеребьёвка и письмо с именем подопечного</span></li>
+      <li><b>29 декабря</b><span>последний день, чтобы положить подарок под ёлку в офисе</span></li>
+      <li id="budget-row" hidden><b>Бюджет</b><span id="budget"></span></li>
+    </ul>
+    <p class="count" id="count" hidden></p>
+
+    <hr class="perf">
+
+    <section id="form-part">
+      <p class="intro">Это бирка для подарка тебе. Твой Санта увидит её в письме после жеребьёвки.</p>
+      <form id="form" novalidate>
+        <div class="f"><label for="name">Кому <small>это ты: твоё имя и фамилия</small></label><input id="name" name="name" autocomplete="name" placeholder="Мария Иванова" required></div>
+        <div class="f"><label for="dept">Отдел <small>по желанию</small></label><input id="dept" name="dept" autocomplete="off" placeholder="Маркетинг"></div>
+        <div class="f"><label for="email">Почта <small>рабочая или личная, сюда придёт имя подопечного</small></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="maria.ivanova@gmail.com" required></div>
+        <div class="f"><label for="wish">Что порадует</label><textarea id="wish" name="wish" rows="3" placeholder="Чай, настолки, магниты из поездок, тёплые носки" required></textarea>
+          <div class="chips" role="group" aria-label="Быстро добавить в вишлист">
+            <button type="button" class="chip" aria-pressed="false">чай или кофе</button>
+            <button type="button" class="chip" aria-pressed="false">книги</button>
+            <button type="button" class="chip" aria-pressed="false">настолки</button>
+            <button type="button" class="chip" aria-pressed="false">уют для дома</button>
+            <button type="button" class="chip" aria-pressed="false">для рабочего стола</button>
+            <button type="button" class="chip" aria-pressed="false">вкусное</button>
+          </div></div>
+        <div class="f"><label for="nogo">Только не <small>по желанию</small></label><input id="nogo" name="nogo" placeholder="Сладкое, ароматические свечи"></div>
+        <div class="preview">
+          <p class="pv-cap">Так твою бирку увидит Санта:</p>
+          <div class="pv-wrap">
+            <div class="pv-tag">
+              <span class="pv-hole" aria-hidden="true"></span>
+              <p class="pv-to">Кому: <span id="pv-name" class="pv-empty">твоё имя</span></p>
+              <p class="pv-dept" id="pv-dept" hidden></p>
+              <p class="pv-row"><b>Порадует:</b> <span id="pv-wish" class="pv-empty">пока пусто</span></p>
+              <p class="pv-row" id="pv-nogo-row" hidden><b>Только не:</b> <span id="pv-nogo"></span></p>
+            </div>
+            <svg class="pv-knot" viewBox="0 0 72 30" aria-hidden="true">
+              <defs><clipPath id="pv-hole-clip"><circle cx="61" cy="15" r="6.5"/></clipPath>
+                <linearGradient id="pv-bend" gradientUnits="userSpaceOnUse" x1="54" x2="62" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient></defs>
+              <g fill="none" stroke-width="3.2" stroke-linecap="round">
+                <path d="M39 12 Q22 9 2 5" stroke="url(#twist)"/><path d="M39 18 Q24 22 6 27" stroke="url(#twist)"/>
+                <path d="M41 12.2 L55 12.2 M41 17.8 L55 17.8" stroke="url(#twist)"/>
+                <g clip-path="url(#pv-hole-clip)"><path id="pv-u" d="M53 12.2 L57.5 12.2 A2.8 2.8 0 0 1 57.5 17.8 L53 17.8" stroke="url(#twist)"/><path d="M53 12.2 L57.5 12.2 A2.8 2.8 0 0 1 57.5 17.8 L53 17.8" stroke="url(#pv-bend)"/></g>
+                <path d="M41 8.5 Q37.5 15 41 21.5" stroke="url(#twist)" stroke-width="4.6"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Сайт<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="actions">
+          <button type="submit" class="primary" id="submit">Записаться</button>
+          <p class="note">Если передумаешь, отправь бирку ещё раз с той же почтой. Изменение сначала проверит организатор – так никто не перепишет чужую бирку.</p>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="result" id="done" hidden aria-live="polite">
+      <span class="stamp" id="done-stamp">Записано</span>
+      <p class="to" id="done-to"></p>
+      <p id="done-text">17 декабря на почту придёт имя твоего подопечного и его бирка. Если письма не будет, загляни в «Спам».</p>
+      <button type="button" class="link" id="edit">Изменить бирку</button>
+    </section>
+
+    <section class="result" id="closed" hidden>
+      <span class="stamp">Запись закрыта</span>
+      <p>Жеребьёвка уже прошла или вот-вот пройдёт. Если ты в игре, жди письма. Хочешь присоединиться – напиши организатору<span class="contact-inline"></span>.</p>
+    </section>
+
+    <p class="fine">Твою бирку увидит только твой Санта, весь список – только организатор.<br>Вопросы – <span id="contact">организатору</span>.</p>
+  </article>
+
+  <section class="box" id="box" aria-labelledby="box-title" hidden>
+    <h2 id="box-title">В коробке</h2>
+    <p class="box-sub" id="box-sub"></p>
+    <div class="car">
+      <button type="button" class="car-btn prev" id="car-prev" aria-label="Предыдущие бирки">‹</button>
+      <ul class="box-list" id="box-list" tabindex="0" aria-label="Бирки участников"></ul>
+      <button type="button" class="car-btn next" id="car-next" aria-label="Следующие бирки">›</button>
+    </div>
+  </section>
+
+  <section class="tree-wrap" id="tree-wrap">
+    <div class="tree-art">
+      <img src="../tree.webp?v=2" alt="" width="660" height="950" decoding="async">
+      <svg id="tree" viewBox="0 0 400 576" role="img" aria-labelledby="tree-cap"><g id="bows"></g></svg>
+    </div>
+    <p class="tree-cap" id="tree-cap">Здесь появятся ваши игрушки</p>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">Как это работает</h2>
+    <ol>
+      <li>Заполняешь бирку до <span class="when-reg">16 декабря</span>.</li>
+      <li><span class="when-draw">17 декабря</span> получаешь письмо с именем коллеги.</li>
+      <li>Готовишь подарок, подписываешь, кому он, и кладёшь под ёлку до 29 декабря. В письме будет бирка для печати, чтобы тебя не выдал почерк, – но печатать необязательно: хватит и стикера с именем.</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxtXqtGTPDfu1I-zsuPjCjvGdMH35g8IvXpku_7UJrKbZVk8Sj_l9QgzRD9y1YoEM5E4A/exec';
+
+  const $ = id => document.getElementById(id);
+  const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const fmt = iso => { const d = new Date(iso); return d.getDate() + ' ' + months[d.getMonth()]; };
+  const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c); };
+  let drawText = '17 декабря';
+
+  // Тёмный край и напечатанная рамка бирки повторяют её форму со срезанными углами
+  function drawFrame() {
+    const t = $('tag'), w = t.offsetWidth, h = t.offsetHeight;
+    const c = parseFloat(getComputedStyle(t.parentNode).getPropertyValue('--cham')) || 64;
+    const poly = (i, k) => 'M' + (c + k) + ' ' + i + ' L' + (w - c - k) + ' ' + i + ' L' + (w - i) + ' ' + (c + k) + ' L' + (w - i) + ' ' + (h - i) + ' L' + i + ' ' + (h - i) + ' L' + i + ' ' + (c + k) + ' Z';
+    $('tag-frame').setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    $('tf-edge').setAttribute('d', poly(0, 0));
+    $('tf-line').setAttribute('d', poly(12, -7));
+  }
+  new ResizeObserver(drawFrame).observe($('tag'));
+
+  // Бечёвка продета в дырочку: передний конец уходит в дырочку, задний – за бирку, оба завязаны бантом выше
+  function drawString() {
+    const st = $('string').getBoundingClientRect(), b = $('tag-bow').getBoundingClientRect(), h = document.querySelector('.hole').getBoundingClientRect(), t = $('tag').getBoundingClientRect();
+    const bx = b.left + b.width / 2 - st.left, by = b.top + b.height * 32 / 84 - st.top;
+    const hx = h.left + h.width / 2 - st.left, hy = h.top + h.height / 2 - st.top, r = h.width / 2, top = t.top - st.top;
+    $('str-up').setAttribute('d', 'M' + bx + ' ' + by + ' L' + bx + ' -20');
+    // узел «коровий»: петля охватывает край бирки над дырочкой, концы затянуты узлом на кромке
+    const g = Math.max(3.5, r * .3), ky = top - 1;
+    $('str-l').setAttribute('d', 'M' + (hx - 3) + ' ' + ky + ' Q' + (hx - 8) + ' ' + ((ky + by) / 2) + ' ' + (bx - 2) + ' ' + by);
+    $('str-r').setAttribute('d', 'M' + (hx + 3) + ' ' + ky + ' Q' + (hx + 10) + ' ' + ((ky + by) / 2) + ' ' + (bx + 2) + ' ' + by);
+    $('str-legs').setAttribute('d', 'M' + (hx - g) + ' ' + (ky + 2) + ' L' + (hx - g) + ' ' + (hy - r + 2) + ' M' + (hx + g) + ' ' + (ky + 2) + ' L' + (hx + g) + ' ' + (hy - r + 2));
+    const c = $('hole-circle'); c.setAttribute('cx', hx); c.setAttribute('cy', hy); c.setAttribute('r', r - 0.5);
+    // в дырочке бечёвка мягко загибается и уходит за бирку: полукруг, темнеющий к низу
+    const yb = hy - r * .3;
+    const u = 'M' + (hx - g) + ' ' + (hy - r - 2) + ' L' + (hx - g) + ' ' + yb + ' A' + g + ' ' + (g * .75) + ' 0 0 0 ' + (hx + g) + ' ' + yb + ' L' + (hx + g) + ' ' + (hy - r - 2);
+    const bd = $('bend'); bd.setAttribute('y1', hy - r); bd.setAttribute('y2', yb + g + 2.5);
+    $('str-in').setAttribute('d', u); $('str-in-shade').setAttribute('d', u);
+    $('str-knot').setAttribute('d', 'M' + (hx - g - 4) + ' ' + (ky + 1) + ' Q' + hx + ' ' + (ky - 4) + ' ' + (hx + g + 4) + ' ' + (ky + 1));
+    $('str-knot-line').setAttribute('d', 'M' + (hx - 1.5) + ' ' + (ky - 4) + ' L' + (hx + 1) + ' ' + (ky + 2.5));
+  }
+  const t0 = performance.now();
+  (function follow() { drawString(); if (performance.now() - t0 < 2700) requestAnimationFrame(follow); })();
+  addEventListener('resize', drawString);
+
+  // Бантики на ёлке: для каждого числа участников раскладка одна и та же,
+  // а размер бантиков подбирается так, чтобы все поместились.
+  // Силуэт ёлки по рядам: левый и правый край веток в долях ширины картинки (60 рядов сверху вниз)
+  const PROFILE = [null,[0.489,0.514],[0.445,0.555],[0.45,0.552],[0.461,0.541],[0.459,0.543],[0.491,0.509],[0.484,0.514],[0.45,0.548],[0.45,0.58],[0.457,0.577],[0.393,0.618],[0.409,0.609],[0.407,0.611],[0.395,0.582],[0.334,0.695],[0.375,0.673],[0.339,0.673],[0.377,0.645],[0.259,0.75],[0.277,0.734],[0.289,0.695],[0.336,0.723],[0.355,0.668],[0.357,0.65],[0.291,0.686],[0.195,0.811],[0.189,0.805],[0.234,0.752],[0.277,0.777],[0.255,0.705],[0.302,0.789],[0.175,0.761],[0.13,0.859],[0.15,0.82],[0.145,0.855],[0.2,0.805],[0.241,0.927],[0.177,0.918],[0.123,0.882],[0.057,0.9],[0.093,0.864],[0.127,0.882],[0.1,0.82],[0.223,0.852],[0.157,0.986],[0.109,0.98],[0.023,0.939],[0.034,0.943],[0.048,0.918],[0.07,0.955],[0.164,0.88],[0.159,0.898],[0.261,0.88],[0.218,0.793],[0.214,0.652],[0.45,0.545],[0.448,0.55],[0.445,0.552],null];
+  const IW = 400, IH = 576;
+  function spots(n, size) {
+    let seed = 2026;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    const pts = [], gap = size * 2.3;
+    for (let tries = 0; pts.length < n && tries < 8000; tries++) {
+      const r = 10 + Math.floor(rnd() * 42), row = PROFILE[r];
+      if (!row) continue;
+      const y = (r + rnd()) / 60 * IH;
+      const l = row[0] * IW, w = (row[1] - row[0]) * IW, inner = w * 0.22 + size * 1.6;
+      if (w - 2 * inner <= 0) continue;
+      const x = l + inner + rnd() * (w - 2 * inner);
+      if (pts.every(p => (p.x - x) ** 2 + (p.y - y) ** 2 > gap * gap)) pts.push({ x, y, c: rnd(), t: (rnd() * 2 - 1) * 12 });
+    }
+    return pts;
+  }
+  function layout(n) {
+    for (let size = 17; size > 3; size *= 0.92) { const p = spots(n, size); if (p.length >= n) return { pts: p, size }; }
+    return { pts: spots(n, 3), size: 3 };
+  }
+  const bowColors = [];
+  function drawBows(n, animateLast) {
+    const root = $('bows'), NS = 'http://www.w3.org/2000/svg', f = v => v.toFixed(1);
+    root.replaceChildren();
+    const { pts, size: s } = layout(Math.min(n, 300));
+    const w = s * 2.7;
+    // чем больше людей, тем мельче игрушки – подсвеченная всё равно вырастает до заметного размера
+    root.style.setProperty('--hl', Math.max(1.55, 52 / w).toFixed(2));
+    // на ёлке висят те же игрушки, что и на бирках: участник № i – игрушка № i
+    pts.forEach((p, i) => {
+      const k = CHARS[i % 24], cx = (k % 4) * 112, cy = Math.floor(k / 4) * 112;
+      const pos = document.createElementNS(NS, 'g'), g = document.createElementNS(NS, 'g');
+      pos.setAttribute('transform', 'translate(' + f(p.x) + ' ' + f(p.y) + ') rotate(' + f(p.t * 0.6) + ')');
+      g.setAttribute('class', 'bow' + (animateLast && i === pts.length - 1 ? ' pop' : ''));
+      g.dataset.i = i;
+      // подсветка растёт от ниточки: точка опоры задаётся в координатах ёлки, а не по размеру всей картинки-набора
+      g.style.transformBox = 'view-box'; g.style.transformOrigin = '0px ' + f(-w * 0.45) + 'px';
+      g.innerHTML = '<line x1="0" y1="' + f(-w * 0.62) + '" x2="0" y2="' + f(-w * 0.42) + '" stroke="#e2c27a" stroke-width="' + f(Math.max(.6, w / 40)) + '"/><svg x="' + f(-w / 2) + '" y="' + f(-w / 2) + '" width="' + f(w) + '" height="' + f(w) + '" viewBox="' + cx + ' ' + cy + ' 112 112"><image href="../orns.webp?v=1" width="448" height="672"/></svg>';
+      pos.appendChild(g); root.appendChild(pos);
+    });
+  }
+  function showCount(n, animate) {
+    if (!n) { $('tree-cap').textContent = 'Ёлка ждёт первую игрушку'; return; }
+    $('count').textContent = 'Уже ' + n + ' ' + plural(n, 'человек', 'человека', 'человек') + ' в игре';
+    $('count').hidden = false;
+    $('tree-cap').textContent = n + ' ' + plural(n, 'игрушка', 'игрушки', 'игрушек') + ' на ёлке';
+    drawBows(n, animate);
+  }
+
+
+  // Коробка: карусель бирок участников, у каждой своя ёлочная игрушка – та же, что висит на ёлке
+  function renderBox(people, drawn) {
+    if (!people || !people.length) { $('box').hidden = true; return; }
+    const n = people.length, list = $('box-list');
+    $('box-title').textContent = 'В коробке ' + n + ' ' + plural(n, 'бирка', 'бирки', 'бирок');
+    $('box-sub').textContent = (drawn ? 'Жеребьёвка прошла – все знают, кому дарить. ' : 'Все, кто уже записался. ') + 'Листай бирки – на ёлке загорается игрушка того, кто в центре. Игрушки раздаются случайно.';
+    $('bows').querySelectorAll('.bow').forEach((g, i) => { if (people[i]) { const t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t.textContent = people[i].name; g.querySelector('title')?.remove(); g.prepend(t); } });
+    list.replaceChildren(...people.map((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'bx-wrap'; li.dataset.i = i; li.tabIndex = 0;
+      const tag = document.createElement('div');
+      tag.className = 'bx'; tag.style.setProperty('--tilt', (((i * 37) % 7) - 3) * 0.45 + 'deg');
+      const el = (cls, text) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+      tag.append(el('bx-hole', ''), el('bx-name', p.name));
+      if (p.dept) tag.append(el('bx-dept', p.dept));
+      tag.append(el('bx-st' + (drawn ? ' ok' : ''), drawn ? 'знает, кому дарить' : 'ждёт жеребьёвку'));
+      tag.insertAdjacentHTML('beforeend', '<svg class="bx-bow" viewBox="-50 -32 100 84" aria-hidden="true" style="color:' + (bowColors[i] || '#b3261e') + '"><use href="#bow" x="-50" y="-32" width="100" height="84"/></svg>');
+      const av = document.createElement('span'), inner = document.createElement('span');
+      av.className = 'bx-av'; inner.className = 'bx-av-i'; inner.style.backgroundPosition = charPos(i);
+      li.style.setProperty('--idle', (2 + ((i * 53) % 70) / 10) + 's');
+      av.append(inner); li.append(tag, av);
+      return li;
+    }));
+    $('box').hidden = false;
+    list.querySelectorAll('li').forEach((li, k) => { li.style.setProperty('--d', (k % 4) * 0.08 + 's'); reveal(li); });
+    curIdx = -1; updateCar(false);
+  }
+  // 24 игрушки в постоянном перемешанном порядке: у 24 бирок подряд игрушки разные
+  const CHARS = (() => { let seed = 11; const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    const p = [...Array(24).keys()]; for (let i = 23; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; })();
+  const charPos = i => { const k = CHARS[i % 24]; return (k % 4) * 100 / 3 + '% ' + Math.floor(k / 4) * 20 + '%'; };
+  const seen = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .15 }) : null;
+  const reveal = li => seen ? seen.observe(li) : li.classList.add('in');
+  function lightBow(i) {
+    const bows = $('bows');
+    bows.querySelectorAll('.bow.hl').forEach(b => b.classList.remove('hl'));
+    bows.classList.toggle('dim', i != null);
+    if (i != null) { const b = bows.querySelector('.bow[data-i="' + i + '"]'); if (b) b.classList.add('hl'); }
+  }
+  // Карусель: бирка ближе всех к центру – «текущая», её игрушка загорается на ёлке (после того как человек начал листать)
+  let curIdx = -1, touched = false, carRaf = 0;
+  function updateCar(light) {
+    const list = $('box-list'), items = [...list.children];
+    if (!items.length) return;
+    const mid = list.scrollLeft + list.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    items.forEach((li, k) => { const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+    if (best !== curIdx) { items.forEach((li, k) => li.classList.toggle('cur', k === best)); curIdx = best; }
+    if (light) lightBow(best);
+    $('car-prev').disabled = list.scrollLeft < 4;
+    $('car-next').disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 4;
+  }
+  $('box-list').addEventListener('scroll', () => { cancelAnimationFrame(carRaf); carRaf = requestAnimationFrame(() => updateCar(touched)); }, { passive: true });
+  ['pointerdown', 'wheel', 'touchstart'].forEach(t => $('box-list').addEventListener(t, () => { touched = true; }, { passive: true }));
+  // стрелка двигает ровно на одну бирку; быстрые нажатия подряд складываются
+  let navIdx = -1, navT = 0;
+  const step = dir => { touched = true; const items = $('box-list').children; if (!items.length) return; const base = Date.now() - navT < 700 && navIdx >= 0 ? navIdx : Math.max(curIdx, 0); navIdx = Math.max(0, Math.min(items.length - 1, base + dir)); navT = Date.now(); items[navIdx].scrollIntoView({ inline: 'center', block: 'nearest' }); };
+  $('car-prev').onclick = () => step(-1);
+  $('car-next').onclick = () => step(1);
+  $('box-list').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+  // наведение мышкой (на телефоне касание при листании не должно перехватывать подсветку)
+  $('box-list').addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const li = e.target.closest('.bx-wrap'); if (li) lightBow(li.dataset.i); });
+  $('box-list').addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; if (touched) lightBow(curIdx); else lightBow(null); });
+  $('box-list').addEventListener('click', e => { const li = e.target.closest('.bx-wrap'); if (li) { touched = true; li.scrollIntoView({ inline: 'center', block: 'nearest' }); lightBow(+li.dataset.i); } });
+  addEventListener('resize', () => updateCar(false));
+
+  // Живая бирка
+  function preview() {
+    const v = id => $(id).value.trim();
+    const set = (id, text, empty) => { $(id).textContent = text || empty; $(id).classList.toggle('pv-empty', !text); };
+    set('pv-name', v('name'), 'твоё имя');
+    set('pv-wish', v('wish'), 'пока пусто');
+    const fl = (document.querySelector('input[name=floor]:checked') || {}).value || '';
+    const where = [v('dept'), fl ? fl + ' этаж' : ''].filter(Boolean).join(', ');
+    $('pv-dept').textContent = where; $('pv-dept').hidden = !where;
+    $('pv-nogo').textContent = v('nogo'); $('pv-nogo-row').hidden = !v('nogo');
+    const items = v('wish').toLowerCase().split(',').map(x => x.trim());
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', items.includes(c.textContent) ? 'true' : 'false'));
+  }
+  $('form').addEventListener('input', preview);
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    const w = $('wish'), word = c.textContent;
+    let items = w.value.split(',').map(x => x.trim()).filter(Boolean);
+    const has = items.some(x => x.toLowerCase() === word);
+    items = has ? items.filter(x => x.toLowerCase() !== word) : items.concat(word);
+    w.value = items.join(', ');
+    preview();
+  }));
+
+  function show(part) {
+    $('form-part').hidden = part !== 'form';
+    $('done').hidden = part !== 'done';
+    $('closed').hidden = part !== 'closed';
+  }
+
+  async function loadInfo() {
+    try {
+      const d = await (await fetch(SCRIPT_URL)).json();
+      if (d.deadline) { const t = fmt(d.deadline); $('d-reg').textContent = t; document.querySelectorAll('.when-reg').forEach(e => e.textContent = t); }
+      if (d.drawDate) { drawText = fmt(d.drawDate); $('d-draw').textContent = drawText; document.querySelectorAll('.when-draw').forEach(e => e.textContent = drawText); }
+      if (d.budget) { $('budget').textContent = d.budget; $('budget-row').hidden = false; }
+      if (d.contact) { $('contact').textContent = d.contact; document.querySelectorAll('.contact-inline').forEach(e => e.textContent = ' – ' + d.contact); }
+      showCount(d.count);
+      if (Array.isArray(d.people)) renderBox(d.people.map(p => ({ name: p.n, dept: [p.d, p.f ? p.f + ' этаж' : ''].filter(Boolean).join(', ') })), !!d.drawn);
+      if (d.open === false) show('closed');
+    } catch (e) { /* страница работает и без этих данных */ }
+  }
+
+  function fail(msg, field) { $('err').textContent = msg; if (field) $(field).focus(); }
+  $('form').addEventListener('input', () => { $('err').textContent = ''; });
+  $('edit').addEventListener('click', () => { show('form'); $('wish').focus(); });
+
+  $('form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const data = new URLSearchParams(new FormData(ev.target));
+    const name = (data.get('name') || '').trim(), email = (data.get('email') || '').trim(), wish = (data.get('wish') || '').trim();
+    if (name.length < 2) return fail('Напиши имя и фамилию – так Санта найдёт тебя в офисе.', 'name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Проверь почту – похоже, в ней опечатка.', 'email');
+    if (wish.length < 3) return fail('Напиши хотя бы пару слов о том, что тебя порадует.', 'wish');
+
+    const btn = $('submit');
+    btn.disabled = true; btn.textContent = 'Отправляем…';
+    try {
+      let res;
+      // Без «слепой» повторной отправки: если ответ не пришёл, честно говорим, что бирка не сохранилась
+      try { res = await (await fetch(SCRIPT_URL, { method: 'POST', body: data })).json(); }
+      catch (e) { return fail('Не получилось записаться – бирка не сохранилась. Попробуй ещё раз через минуту.'); }
+      if (res.closed) return show('closed');
+      if (!res.ok) return fail(res.error || 'Не получилось записаться. Попробуй ещё раз.');
+      $('done-stamp').textContent = res.pending ? 'На проверке' : 'Записано';
+      $('done-to').textContent = 'Кому: ' + name;
+      $('done-text').textContent = res.pending
+        ? 'Эта почта уже записана, поэтому изменение сначала проверит организатор. Так никто не сможет переписать чужую бирку.'
+        : drawText + ' на почту ' + email + ' придёт имя твоего подопечного и его бирка. Если письма не будет, загляни в «Спам».';
+      showCount(res.count, !res.pending);
+      if (!res.pending) setTimeout(loadInfo, 1500); // обновить коробку с новой биркой
+      show('done');
+      $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {
+      fail('Не получилось отправить. Проверь интернет и попробуй ещё раз.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Записаться';
+    }
+  });
+
+  loadInfo();
+</script>
+</body>
+</html>
