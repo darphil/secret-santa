@@ -258,8 +258,8 @@
     <p class="lead">Новогодний обмен подарками в офисе «Африка». Заполни бирку для своего будущего подарка – а кто его подарит, останется секретом.</p>
 
     <ul class="sched" aria-label="Даты">
-      <li><b>9–<span id="d-reg">16 декабря</span></b><span>регистрация</span></li>
-      <li><b id="d-draw">17 декабря</b><span>жеребьёвка и письмо с именем подопечного</span></li>
+      <li><b>9–<span id="d-reg">14 декабря</span></b><span>регистрация</span></li>
+      <li><b id="d-draw">15 декабря</b><span>жеребьёвка и письмо с именем подопечного</span></li>
       <li><b>29 декабря</b><span>последний день, чтобы положить подарок под ёлку в офисе</span></li>
       <li id="budget-row" hidden><b>Бюджет</b><span id="budget"></span></li>
     </ul>
@@ -317,7 +317,7 @@
     <section class="result" id="done" hidden aria-live="polite">
       <span class="stamp" id="done-stamp">Записано</span>
       <p class="to" id="done-to"></p>
-      <p id="done-text">17 декабря на почту придёт имя твоего подопечного и его бирка. Если письма не будет, загляни в «Спам».</p>
+      <p id="done-text">15 декабря на почту придёт имя твоего подопечного и его бирка. Если письма не будет, загляни в «Спам».</p>
       <button type="button" class="link" id="edit">Изменить бирку</button>
     </section>
 
@@ -350,8 +350,8 @@
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">Как это работает</h2>
     <ol>
-      <li>Заполняешь бирку до <span class="when-reg">16 декабря</span>.</li>
-      <li><span class="when-draw">17 декабря</span> получаешь письмо с именем коллеги.</li>
+      <li>Заполняешь бирку до <span class="when-reg">14 декабря</span>.</li>
+      <li><span class="when-draw">15 декабря</span> получаешь письмо с именем коллеги.</li>
       <li>Готовишь подарок, подписываешь, кому он, и кладёшь под ёлку до 29 декабря. В письме будет бирка для печати, чтобы тебя не выдал почерк, – но печатать необязательно: хватит и стикера с именем.</li>
     </ol>
   </section>
@@ -364,7 +364,7 @@
   const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const fmt = iso => { const d = new Date(iso); return d.getDate() + ' ' + months[d.getMonth()]; };
   const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c); };
-  let drawText = '17 декабря';
+  let drawText = '15 декабря';
 
   // Тёмный край и напечатанная рамка бирки повторяют её форму со срезанными углами
   function drawFrame() {
